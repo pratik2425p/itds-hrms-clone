@@ -1,0 +1,10 @@
+class: FeedEntry
+table: feed_entry
+fields:
+  author: String
+  authorInitials: String
+  content: String
+  postedTime: String
+  likes: int
+  comments: int
+  createdAt: DateTime

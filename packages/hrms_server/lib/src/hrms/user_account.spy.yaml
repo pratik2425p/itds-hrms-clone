@@ -1,0 +1,10 @@
+class: UserAccount
+table: user_account
+fields:
+  email: String
+  passwordHash: String
+  employeeCode: String
+  name: String
+  role: String
+  isActive: bool
+  token: String?

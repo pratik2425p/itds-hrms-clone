@@ -1,0 +1,7 @@
+class: AuthResponse
+fields:
+  success: bool
+  token: String?
+  message: String?
+  user: UserAccount?
+  employee: EmployeeRecord?

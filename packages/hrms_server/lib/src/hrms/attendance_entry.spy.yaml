@@ -1,0 +1,13 @@
+class: AttendanceEntry
+table: attendance_entry
+fields:
+  employeeCode: String
+  date: String
+  inTime: String?
+  outTime: String?
+  workingHours: String?
+  deviationHours: String?
+  status: String
+  shiftTime: String?
+  lateMark: String?
+  timestamp: DateTime

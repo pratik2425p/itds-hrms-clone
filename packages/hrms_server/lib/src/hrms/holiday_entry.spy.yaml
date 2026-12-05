@@ -1,0 +1,7 @@
+class: HolidayEntry
+table: holiday_entry
+fields:
+  name: String
+  date: String
+  day: String
+  type: String

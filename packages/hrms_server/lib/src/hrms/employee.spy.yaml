@@ -1,0 +1,16 @@
+class: EmployeeRecord
+table: employee_record
+fields:
+  code: String
+  name: String
+  initials: String
+  role: String
+  department: String
+  email: String
+  position: String
+  mobile: String?
+  joinedOn: String?
+  branchLocation: String?
+  gender: String?
+  maritalStatus: String?
+  bloodGroup: String?

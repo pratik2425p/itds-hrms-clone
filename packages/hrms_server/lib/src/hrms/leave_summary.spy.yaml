@@ -1,0 +1,6 @@
+class: LeaveSummary
+fields:
+  category: String
+  totalQuotas: double
+  consumed: double
+  remaining: double

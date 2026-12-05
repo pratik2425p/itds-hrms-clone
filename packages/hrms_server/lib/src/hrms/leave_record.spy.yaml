@@ -1,0 +1,11 @@
+class: LeaveRecord
+table: leave_record
+fields:
+  employeeCode: String
+  category: String
+  startDate: String
+  endDate: String
+  totalDays: double
+  reason: String?
+  status: String
+  appliedAt: DateTime
