@@ -1,15 +1,11 @@
 # Stage 1: Build Serverpod backend
 FROM dart:3.9.2 AS build
 
-WORKDIR /app
-
-# Copy pubspec files and resolve dependencies
-COPY packages/hrms_server/pubspec.* ./packages/hrms_server/
 WORKDIR /app/packages/hrms_server
-RUN dart pub get
 
-# Copy server source code
+# Copy server source code and resolve dependencies
 COPY packages/hrms_server/ ./
+RUN dart pub get
 
 # Compile AOT binary for fast startup and low memory on Render Free Tier
 RUN dart compile exe bin/main.dart -o bin/server
