@@ -1019,6 +1019,15 @@ class HrmsEndpoint extends Endpoint {
         });
       }
 
+      // Ensure employee_hierarchy table exists on fresh databases (e.g. Neon)
+      await session.db.unsafeQuery('''
+        CREATE TABLE IF NOT EXISTS employee_hierarchy (
+          "employeeCode" TEXT PRIMARY KEY,
+          "reportingManagerCode" TEXT,
+          "seniorCode" TEXT
+        );
+      ''');
+
       // Check if caller is admin OR designated supervisor in employee_hierarchy
       final supervisorCheck = await session.db.unsafeQuery('''
         SELECT COUNT(*) FROM employee_hierarchy
@@ -2354,6 +2363,130 @@ class HrmsEndpoint extends Endpoint {
       session.log('Error deleting annual leave policy: $e');
       return false;
     }
+  }
+
+  // =========================================================================
+  // EXPENSE CLAIMS & REIMBURSEMENTS
+  // =========================================================================
+
+  Future<List<ExpenseClaim>> getExpenseClaims(
+    Session session, {
+    String? employeeCode,
+  }) async {
+    if (employeeCode != null && employeeCode.isNotEmpty) {
+      return await ExpenseClaim.db.find(
+        session,
+        where: (t) => t.employeeCode.equals(employeeCode),
+        orderBy: (t) => t.createdAt,
+        orderDescending: true,
+      );
+    }
+    return await ExpenseClaim.db.find(
+      session,
+      orderBy: (t) => t.createdAt,
+      orderDescending: true,
+    );
+  }
+
+  Future<ExpenseClaim> submitExpenseClaim(
+    Session session, {
+    required String employeeCode,
+    required String employeeName,
+    required String title,
+    required String category,
+    required double amount,
+    required DateTime expenseDate,
+    String? notes,
+  }) async {
+    final claim = ExpenseClaim(
+      employeeCode: employeeCode,
+      employeeName: employeeName,
+      title: title,
+      category: category,
+      amount: amount,
+      expenseDate: expenseDate,
+      notes: notes,
+      status: 'Pending',
+      createdAt: DateTime.now().toUtc(),
+    );
+    return await ExpenseClaim.db.insertRow(session, claim);
+  }
+
+  Future<ExpenseClaim?> reviewExpenseClaim(
+    Session session, {
+    required int claimId,
+    required String status,
+    required String reviewedBy,
+  }) async {
+    final claim = await ExpenseClaim.db.findById(session, claimId);
+    if (claim == null) return null;
+    claim.status = status;
+    claim.reviewedBy = reviewedBy;
+    return await ExpenseClaim.db.updateRow(session, claim);
+  }
+
+  // =========================================================================
+  // ONBOARDING & OFFBOARDING CHECKLISTS
+  // =========================================================================
+
+  Future<List<OnboardingTask>> getOnboardingTasks(
+    Session session, {
+    String? employeeCode,
+    String? flowType,
+  }) async {
+    return await OnboardingTask.db.find(
+      session,
+      where: (employeeCode != null && employeeCode.isNotEmpty) ||
+              (flowType != null && flowType.isNotEmpty)
+          ? (t) {
+              if (employeeCode != null &&
+                  employeeCode.isNotEmpty &&
+                  flowType != null &&
+                  flowType.isNotEmpty) {
+                return t.employeeCode.equals(employeeCode) &
+                    t.flowType.equals(flowType);
+              }
+              if (employeeCode != null && employeeCode.isNotEmpty) {
+                return t.employeeCode.equals(employeeCode);
+              }
+              return t.flowType.equals(flowType!);
+            }
+          : null,
+      orderBy: (t) => t.createdAt,
+      orderDescending: true,
+    );
+  }
+
+  Future<OnboardingTask> createOnboardingTask(
+    Session session, {
+    required String employeeCode,
+    required String employeeName,
+    required String flowType,
+    required String taskTitle,
+    String? assignedTo,
+  }) async {
+    final task = OnboardingTask(
+      employeeCode: employeeCode,
+      employeeName: employeeName,
+      flowType: flowType,
+      taskTitle: taskTitle,
+      assignedTo: assignedTo,
+      isCompleted: false,
+      createdAt: DateTime.now().toUtc(),
+    );
+    return await OnboardingTask.db.insertRow(session, task);
+  }
+
+  Future<OnboardingTask?> toggleOnboardingTask(
+    Session session, {
+    required int taskId,
+    required bool isCompleted,
+  }) async {
+    final task = await OnboardingTask.db.findById(session, taskId);
+    if (task == null) return null;
+    task.isCompleted = isCompleted;
+    task.completedAt = isCompleted ? DateTime.now().toUtc() : null;
+    return await OnboardingTask.db.updateRow(session, task);
   }
 }
 
