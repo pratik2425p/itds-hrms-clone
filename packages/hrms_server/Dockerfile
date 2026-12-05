@@ -21,6 +21,7 @@ WORKDIR /app
 
 COPY --from=build /app/packages/hrms_server/bin/server /app/bin/server
 COPY --from=build /app/packages/hrms_server/config/ /app/config/
+COPY --from=build /app/packages/hrms_server/migrations/ /app/migrations/
 
 # Render injects $PORT dynamically (default 10000)
 ENV PORT=8080
