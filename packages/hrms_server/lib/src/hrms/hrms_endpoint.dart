@@ -1183,6 +1183,13 @@ class HrmsEndpoint extends Endpoint {
     final inserted = await EmployeeRecord.db.insertRow(session, toInsert);
 
     // Save reporting manager in employee_hierarchy table
+    await session.db.unsafeQuery('''
+      CREATE TABLE IF NOT EXISTS employee_hierarchy (
+        "employeeCode" TEXT PRIMARY KEY,
+        "reportingManagerCode" TEXT,
+        "seniorCode" TEXT
+      );
+    ''');
     if (managerCode != null && managerCode.isNotEmpty) {
       final cleanEmp = employee.code.replaceAll("'", "''");
       final cleanMgr = managerCode.replaceAll("'", "''");
