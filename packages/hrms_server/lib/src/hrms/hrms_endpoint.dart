@@ -1556,6 +1556,7 @@ class HrmsEndpoint extends Endpoint {
       CREATE TABLE IF NOT EXISTS ticket_timeline_event (
         id SERIAL PRIMARY KEY,
         ticket_id INTEGER NOT NULL,
+        step_name TEXT,
         stage_name TEXT,
         action_by_code TEXT,
         action_by_name TEXT,
@@ -1563,6 +1564,9 @@ class HrmsEndpoint extends Endpoint {
         notes TEXT,
         created_at TIMESTAMP DEFAULT NOW()
       );
+    ''');
+    await session.db.unsafeQuery('''
+      ALTER TABLE ticket_timeline_event ADD COLUMN IF NOT EXISTS step_name TEXT;
     ''');
     await session.db.unsafeQuery('''
       CREATE TABLE IF NOT EXISTS ticket_comment (
