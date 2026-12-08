@@ -1,29 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:clone_app/screens/expenses/expense_claims_screen.dart';
+import 'package:clone_app/screens/onboarding/onboarding_screen.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'theme/app_colors.dart';
 import 'models/hrms_models.dart';
 import 'services/auth_service.dart';
 import 'services/attendance_tracker_service.dart';
+import 'package:flutter/services.dart';
 import 'widgets/sidebar_navigation.dart';
 import 'widgets/header_banner.dart';
 import 'widgets/mark_attendance_dialog.dart';
 import 'widgets/check_out_dialog.dart';
 import 'widgets/profile_menu_popup.dart';
 import 'widgets/apply_leave_dialog.dart';
-import 'screens/login_screen.dart';
-import 'screens/dashboard_screen.dart';
-import 'screens/employee_directory_screen.dart';
-import 'screens/employee_profile_screen.dart';
-import 'screens/attendance_record_screen.dart';
-import 'screens/roster_record_screen.dart';
-import 'screens/general_info_screen.dart';
-import 'screens/leave_applications_screen.dart';
-import 'screens/calendar_screen.dart';
-import 'screens/approvals_screen.dart';
-import 'screens/my_payslip_screen.dart';
-import 'screens/ticketing_screen.dart';
+import 'widgets/command_palette_dialog.dart';
+import 'widgets/floating_action_dock.dart';
+import 'screens/screens.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await AuthService().init();
   runApp(const LogiLeadPortalApp());
 }
 
@@ -58,7 +54,7 @@ class _LogiLeadPortalAppState extends State<LogiLeadPortalApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'LogiLead - Workforce & Logistics Portal',
+      title: 'ITD - Enterprise Workforce & Operations Portal',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         useMaterial3: true,
@@ -146,68 +142,125 @@ class _MainPortalScreenState extends State<MainPortalScreen> {
     );
   }
 
+  void _showCommandPalette() {
+    CommandPaletteDialog.show(
+      context,
+      onMarkAttendance: _showMarkAttendanceDialog,
+      onCheckOut: _showCheckOutDialog,
+      onRequestLeave: _showApplyLeaveDialog,
+      onRegularize: () => _onNavigate(6),
+      onDownloadPayslip: _handleDownloadPayslip,
+      onRaiseTicket: () => _onNavigate(6),
+      onNavigate: _onNavigate,
+    );
+  }
+
+  void _handleDownloadPayslip() {
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(
+        content: Text('Official salary voucher (October 2026.pdf) downloaded!'),
+        backgroundColor: Color(0xFF1E3A8A),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.scaffoldBg,
-      body: Stack(
-        children: [
-          Row(
+    final isDesktop = MediaQuery.of(context).size.width >= 1024;
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.keyK, meta: true): _showCommandPalette,
+        const SingleActivator(LogicalKeyboardKey.keyK, control: true): _showCommandPalette,
+      },
+      child: FocusScope(
+        autofocus: true,
+        child: Scaffold(
+          backgroundColor: AppColors.scaffoldBg,
+          drawer: isDesktop
+              ? null
+              : Drawer(
+                  child: SidebarNavigation(
+                    selectedIndex: _selectedNavIndex,
+                    onDestinationSelected: (index) {
+                      _onNavigate(index);
+                      Navigator.of(context).pop();
+                    },
+                  ),
+                ),
+          body: Stack(
             children: [
-              // Enterprise Sidebar Navigation
-              SidebarNavigation(
-                selectedIndex: _selectedNavIndex,
-                onDestinationSelected: _onNavigate,
-              ),
-
-              // Main Application View
-              Expanded(
-                child: Column(
-                  children: [
-                    // Dynamic Modern Header
-                    _buildHeaderBanner(),
-
-                    // Screen Body
-                    Expanded(
-                      child: _buildCurrentScreen(),
+              Row(
+                children: [
+                  if (isDesktop)
+                    // Enterprise Sidebar Navigation
+                    SidebarNavigation(
+                      selectedIndex: _selectedNavIndex,
+                      onDestinationSelected: _onNavigate,
                     ),
 
-                    // Bottom Footer with Copyright
-                    _buildFooter(),
-                  ],
-                ),
+                  // Main Application View
+                  Expanded(
+                    child: Column(
+                      children: [
+                        // Dynamic Modern Header
+                        Row(
+                          children: [
+                            if (!isDesktop)
+                              Builder(
+                                builder: (ctx) => Container(
+                                  color: Colors.white,
+                                  padding: const EdgeInsets.only(left: 8),
+                                  child: IconButton(
+                                    icon: const Icon(Icons.menu_rounded, color: AppColors.textDark),
+                                    onPressed: () => Scaffold.of(ctx).openDrawer(),
+                                    tooltip: 'Menu',
+                                  ),
+                                ),
+                              ),
+                            Expanded(child: _buildHeaderBanner()),
+                          ],
+                        ),
+
+                        // Screen Body
+                        Expanded(
+                          child: _buildCurrentScreen(),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
               ),
+
+              // Profile Menu Dropdown Overlay
+              if (_isProfileMenuOpen)
+                Positioned(
+                  top: 64,
+                  right: 24,
+                  child: ProfileMenuPopup(
+                    onSignOut: () {
+                      setState(() => _isProfileMenuOpen = false);
+                      AuthService().logout();
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Signed out successfully')),
+                      );
+                    },
+                    onNotificationSettings: () {
+                      setState(() => _isProfileMenuOpen = false);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Notification Settings opened')),
+                      );
+                    },
+                    onHelpCenter: () {
+                      setState(() => _isProfileMenuOpen = false);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(content: Text('Help Center opened')),
+                      );
+                    },
+                  ),
+                ),
             ],
           ),
-
-          // Profile Menu Dropdown Overlay
-          if (_isProfileMenuOpen)
-            Positioned(
-              top: 64,
-              right: 24,
-              child: ProfileMenuPopup(
-                onSignOut: () {
-                  setState(() => _isProfileMenuOpen = false);
-                  AuthService().logout();
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Signed out successfully')),
-                  );
-                },
-                onNotificationSettings: () {
-                  setState(() => _isProfileMenuOpen = false);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Notification Settings opened')),
-                  );
-                },
-                onHelpCenter: () {
-                  setState(() => _isProfileMenuOpen = false);
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(content: Text('Help Center opened')),
-                  );
-                },
-              ),
-            ),
-        ],
+        ),
       ),
     );
   }
@@ -216,7 +269,8 @@ class _MainPortalScreenState extends State<MainPortalScreen> {
     switch (_selectedNavIndex) {
       case 0:
         return HeaderBanner(
-          title: 'Welcome, ${AuthService().displayName}',
+          title: 'Dashboard Overview',
+          subtitle: 'Welcome back, ${AuthService().displayName} • Have a productive shift!',
           isDashboard: true,
           onMarkAttendance: _showMarkAttendanceDialog,
           onCheckOut: _showCheckOutDialog,
@@ -298,7 +352,7 @@ class _MainPortalScreenState extends State<MainPortalScreen> {
       case 7:
         return HeaderBanner(
           title: 'Holidays & Company Policies',
-          subtitle: 'Official corporate holidays, rules, and workplace policies published by LogiLead HR Operations',
+          subtitle: 'Official corporate holidays, rules, and workplace policies published by ITDhrms HR Operations',
           onBack: () => _onNavigate(0),
           onMarkAttendance: _showMarkAttendanceDialog,
           onRequestLeave: _showApplyLeaveDialog,
@@ -398,6 +452,28 @@ class _MainPortalScreenState extends State<MainPortalScreen> {
         return const MyPayslipScreen();
       case 11:
         return TicketingScreen(currentUserCode: AuthService().employeeCode);
+      case 16:
+        return const ExpenseClaimsScreen();
+      case 17:
+        return const OnboardingScreen();
+      case 12:
+        if (AuthService().role.toLowerCase() != 'admin') {
+          return DashboardScreen(
+            onNavigateToScreen: _onNavigate,
+            onOpenLeaveDialog: _showApplyLeaveDialog,
+          );
+        }
+        return ClientPortalScreen(
+          onBackToInternal: () => _onNavigate(11),
+        );
+      case 13:
+        if (AuthService().role.toLowerCase() != 'admin') {
+          return DashboardScreen(
+            onNavigateToScreen: _onNavigate,
+            onOpenLeaveDialog: _showApplyLeaveDialog,
+          );
+        }
+        return const AdminMainScreen();
       default:
         return DashboardScreen(
           onNavigateToScreen: _onNavigate,
@@ -414,11 +490,14 @@ class _MainPortalScreenState extends State<MainPortalScreen> {
         border: Border(top: BorderSide(color: AppColors.border, width: 1)),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: 12,
+        runSpacing: 4,
         children: [
           Text(
-            'LOGILEAD ENTERPRISE WORKFORCE INTELLIGENCE • ALL RIGHTS RESERVED © 2026',
+            'ITD ENTERPRISE WORKFORCE & IT OPERATIONS • ALL RIGHTS RESERVED © 2026',
             style: GoogleFonts.poppins(
               fontSize: 10,
               fontWeight: FontWeight.w600,
@@ -427,6 +506,7 @@ class _MainPortalScreenState extends State<MainPortalScreen> {
             ),
           ),
           Row(
+            mainAxisSize: MainAxisSize.min,
             children: [
               Container(
                 width: 6,

@@ -11,6 +11,14 @@ hrms:
   - getPendingApprovals:
   - approveLeave:
   - rejectLeave:
+  - recordPunchIn:
+  - recordPunchOut:
+  - recordBreakStart:
+  - recordBreakEnd:
+  - getAttendanceSummary:
+  - getAttendanceEvents:
+  - getRoleBasedLeaves:
+  - reviewLeaveApplication:
   - getEmployees:
   - addEmployee:
   - updateEmployee:
@@ -39,3 +47,12 @@ hrms:
   - getPolicies:
   - savePolicy:
   - deletePolicy:
+  - getAnnualLeavePolicies:
+  - updateAnnualLeavePolicies:
+  - deleteAnnualLeavePolicy:
+  - getExpenseClaims:
+  - submitExpenseClaim:
+  - reviewExpenseClaim:
+  - getOnboardingTasks:
+  - createOnboardingTask:
+  - toggleOnboardingTask:

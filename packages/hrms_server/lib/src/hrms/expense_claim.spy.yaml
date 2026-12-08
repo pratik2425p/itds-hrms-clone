@@ -1,0 +1,18 @@
+class: ExpenseClaim
+table: expense_claim
+fields:
+  employeeCode: String
+  employeeName: String
+  title: String
+  category: String
+  amount: double
+  expenseDate: DateTime
+  notes: String?
+  status: String
+  reviewedBy: String?
+  createdAt: DateTime
+indexes:
+  expense_claim_emp_idx:
+    fields: employeeCode
+  expense_claim_status_idx:
+    fields: status

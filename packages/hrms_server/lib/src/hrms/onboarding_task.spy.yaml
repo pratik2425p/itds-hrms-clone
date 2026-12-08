@@ -1,0 +1,16 @@
+class: OnboardingTask
+table: onboarding_task
+fields:
+  employeeCode: String
+  employeeName: String
+  flowType: String
+  taskTitle: String
+  assignedTo: String?
+  isCompleted: bool
+  completedAt: DateTime?
+  createdAt: DateTime
+indexes:
+  onboarding_task_emp_idx:
+    fields: employeeCode
+  onboarding_task_type_idx:
+    fields: flowType

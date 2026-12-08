@@ -38,6 +38,28 @@ class _AddEmployeeDialogState extends State<AddEmployeeDialog> {
     'Finance',
   ];
 
+  List<EmployeeRecord> _existingEmployees = [];
+  String? _selectedReportingManagerCode;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadEmployees();
+  }
+
+  Future<void> _loadEmployees() async {
+    try {
+      final emps = await ServerpodService().getEmployees();
+      if (mounted) {
+        setState(() {
+          _existingEmployees = emps;
+        });
+      }
+    } catch (e) {
+      debugPrint('Error loading employees for supervisor selection: $e');
+    }
+  }
+
   @override
   void dispose() {
     _codeController.dispose();
@@ -77,6 +99,12 @@ class _AddEmployeeDialogState extends State<AddEmployeeDialog> {
       final now = DateTime.now();
       final dayStr = '${now.day.toString().padLeft(2, '0')}-${now.month.toString().padLeft(2, '0')}-${now.year}';
 
+      final baseLoc = _locationController.text.trim().isNotEmpty ? _locationController.text.trim() : 'Mumbai HQ';
+      final managerSuffix = _selectedReportingManagerCode != null && _selectedReportingManagerCode!.isNotEmpty
+          ? '|manager:$_selectedReportingManagerCode'
+          : '';
+      final finalLoc = '$baseLoc$managerSuffix';
+
       final emp = EmployeeRecord(
         code: code,
         name: name,
@@ -87,7 +115,7 @@ class _AddEmployeeDialogState extends State<AddEmployeeDialog> {
         position: position,
         mobile: _mobileController.text.trim().isNotEmpty ? _mobileController.text.trim() : '+91 98000 00000',
         joinedOn: dayStr,
-        branchLocation: _locationController.text.trim(),
+        branchLocation: finalLoc,
         gender: _gender,
         maritalStatus: _maritalStatus,
         bloodGroup: _bloodGroup,
@@ -149,7 +177,7 @@ class _AddEmployeeDialogState extends State<AddEmployeeDialog> {
                       const SizedBox(width: 10),
                       Text(
                         'Add New Employee',
-                        style: GoogleFonts.inter(
+                        style: GoogleFonts.poppins(
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
                           color: AppColors.textDark,
@@ -166,7 +194,7 @@ class _AddEmployeeDialogState extends State<AddEmployeeDialog> {
               const SizedBox(height: 16),
               Text(
                 'Enter employee personal, contact, and job designation information.',
-                style: GoogleFonts.inter(fontSize: 12, color: AppColors.textMuted),
+                style: GoogleFonts.poppins(fontSize: 12, color: AppColors.textMuted),
               ),
               const SizedBox(height: 20),
 
@@ -207,7 +235,7 @@ class _AddEmployeeDialogState extends State<AddEmployeeDialog> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Department *', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textDark)),
+                        Text('Department *', style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textDark)),
                         const SizedBox(height: 6),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -219,7 +247,7 @@ class _AddEmployeeDialogState extends State<AddEmployeeDialog> {
                             child: DropdownButton<String>(
                               value: _department,
                               isExpanded: true,
-                              style: GoogleFonts.inter(fontSize: 13, color: AppColors.textDark),
+                              style: GoogleFonts.poppins(fontSize: 13, color: AppColors.textDark),
                               items: _departments.map((d) => DropdownMenuItem(value: d, child: Text(d))).toList(),
                               onChanged: (val) {
                                 if (val != null) setState(() => _department = val);
@@ -238,6 +266,90 @@ class _AddEmployeeDialogState extends State<AddEmployeeDialog> {
               ),
               const SizedBox(height: 16),
 
+              // Reporting Manager / Supervisor Selection
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF8FAFC),
+                  borderRadius: BorderRadius.circular(8),
+                  border: Border.all(color: AppColors.border),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(Icons.supervisor_account_rounded, size: 16, color: AppColors.primaryOrange),
+                        const SizedBox(width: 8),
+                        Text(
+                          'Reporting Manager / Supervisor',
+                          style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w700, color: AppColors.textDark),
+                        ),
+                        const Spacer(),
+                        Text(
+                          'Direct Authority',
+                          style: GoogleFonts.poppins(fontSize: 11, color: AppColors.textMuted),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      'Select who this employee works under. Their supervisor will review and approve leaves & regularizations.',
+                      style: GoogleFonts.poppins(fontSize: 11, color: AppColors.textMuted),
+                    ),
+                    const SizedBox(height: 10),
+                    Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(color: AppColors.border),
+                      ),
+                      child: DropdownButtonHideUnderline(
+                        child: DropdownButton<String?>(
+                          value: _selectedReportingManagerCode,
+                          isExpanded: true,
+                          hint: Text('Select Reporting Manager (e.g. Pratik nikam)', style: GoogleFonts.poppins(fontSize: 13, color: AppColors.textMuted)),
+                          items: [
+                            DropdownMenuItem<String?>(
+                              value: null,
+                              child: Text('None (Direct / Company Top-Level)', style: GoogleFonts.poppins(fontSize: 13, color: AppColors.textMuted)),
+                            ),
+                            ..._existingEmployees.map((e) => DropdownMenuItem<String?>(
+                              value: e.code,
+                              child: Row(
+                                children: [
+                                  CircleAvatar(
+                                    radius: 11,
+                                    backgroundColor: AppColors.primaryOrange,
+                                    child: Text(e.initials, style: const TextStyle(fontSize: 9, color: Colors.white, fontWeight: FontWeight.bold)),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  Expanded(
+                                    child: Text(
+                                      '${e.name} (${e.code} • ${e.role})',
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: GoogleFonts.poppins(fontSize: 12.5, fontWeight: FontWeight.w600, color: AppColors.textDark),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            )),
+                          ],
+                          onChanged: (val) {
+                            setState(() {
+                              _selectedReportingManagerCode = val;
+                            });
+                          },
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 16),
+
               // Location & Marital Status
               Row(
                 children: [
@@ -249,7 +361,7 @@ class _AddEmployeeDialogState extends State<AddEmployeeDialog> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Marital Status', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textDark)),
+                        Text('Marital Status', style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textDark)),
                         const SizedBox(height: 6),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -261,7 +373,7 @@ class _AddEmployeeDialogState extends State<AddEmployeeDialog> {
                             child: DropdownButton<String>(
                               value: _maritalStatus,
                               isExpanded: true,
-                              style: GoogleFonts.inter(fontSize: 13, color: AppColors.textDark),
+                              style: GoogleFonts.poppins(fontSize: 13, color: AppColors.textDark),
                               items: ['Single', 'Married', 'Other'].map((s) => DropdownMenuItem(value: s, child: Text(s))).toList(),
                               onChanged: (val) {
                                 if (val != null) setState(() => _maritalStatus = val);
@@ -283,7 +395,7 @@ class _AddEmployeeDialogState extends State<AddEmployeeDialog> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Gender', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textDark)),
+                        Text('Gender', style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textDark)),
                         const SizedBox(height: 6),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -295,7 +407,7 @@ class _AddEmployeeDialogState extends State<AddEmployeeDialog> {
                             child: DropdownButton<String>(
                               value: _gender,
                               isExpanded: true,
-                              style: GoogleFonts.inter(fontSize: 13, color: AppColors.textDark),
+                              style: GoogleFonts.poppins(fontSize: 13, color: AppColors.textDark),
                               items: ['Male', 'Female', 'Other'].map((g) => DropdownMenuItem(value: g, child: Text(g))).toList(),
                               onChanged: (val) {
                                 if (val != null) setState(() => _gender = val);
@@ -311,7 +423,7 @@ class _AddEmployeeDialogState extends State<AddEmployeeDialog> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Blood Group', style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textDark)),
+                        Text('Blood Group', style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textDark)),
                         const SizedBox(height: 6),
                         Container(
                           padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -323,7 +435,7 @@ class _AddEmployeeDialogState extends State<AddEmployeeDialog> {
                             child: DropdownButton<String>(
                               value: _bloodGroup,
                               isExpanded: true,
-                              style: GoogleFonts.inter(fontSize: 13, color: AppColors.textDark),
+                              style: GoogleFonts.poppins(fontSize: 13, color: AppColors.textDark),
                               items: ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'].map((b) => DropdownMenuItem(value: b, child: Text(b))).toList(),
                               onChanged: (val) {
                                 if (val != null) setState(() => _bloodGroup = val);
@@ -344,7 +456,7 @@ class _AddEmployeeDialogState extends State<AddEmployeeDialog> {
                 children: [
                   TextButton(
                     onPressed: _isLoading ? null : () => Navigator.of(context).pop(),
-                    child: Text('Cancel', style: GoogleFonts.inter(color: AppColors.textMuted)),
+                    child: Text('Cancel', style: GoogleFonts.poppins(color: AppColors.textMuted)),
                   ),
                   const SizedBox(width: 12),
                   ElevatedButton(
@@ -363,7 +475,7 @@ class _AddEmployeeDialogState extends State<AddEmployeeDialog> {
                           )
                         : Text(
                             'Save Employee',
-                            style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600),
+                            style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w600),
                           ),
                   ),
                 ],
@@ -381,7 +493,7 @@ class _AddEmployeeDialogState extends State<AddEmployeeDialog> {
       children: [
         Text(
           label,
-          style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textDark),
+          style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textDark),
         ),
         const SizedBox(height: 6),
         Container(
@@ -391,10 +503,10 @@ class _AddEmployeeDialogState extends State<AddEmployeeDialog> {
           ),
           child: TextField(
             controller: controller,
-            style: GoogleFonts.inter(fontSize: 13),
+            style: GoogleFonts.poppins(fontSize: 13),
             decoration: InputDecoration(
               hintText: hint,
-              hintStyle: GoogleFonts.inter(fontSize: 12, color: AppColors.textLight),
+              hintStyle: GoogleFonts.poppins(fontSize: 12, color: AppColors.textLight),
               contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
               border: InputBorder.none,
               isDense: true,

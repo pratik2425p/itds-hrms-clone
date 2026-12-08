@@ -28,7 +28,7 @@ class CompanyPolicy {
       summary: json['summary']?.toString() ?? '',
       content: json['content']?.toString() ?? '',
       updatedAt: json['updatedAt']?.toString() ?? '',
-      updatedBy: json['updatedBy']?.toString() ?? 'LogiLead HR Operations',
+      updatedBy: json['updatedBy']?.toString() ?? 'ITDhrms HR Operations',
     );
   }
 

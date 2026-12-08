@@ -1,8 +1,8 @@
-// ignore: avoid_web_libraries_in_flutter
-import 'dart:html' as html;
-import 'dart:convert';
-import 'package:flutter/foundation.dart';
+import 'dart:async';
 import '../models/salary_breakdown.dart';
+import '../models/ticket_models.dart';
+import 'downloader/file_downloader_stub.dart'
+    if (dart.library.js_interop) 'downloader/file_downloader_web.dart';
 
 class WebFileDownloader {
   /// Download raw text/csv/html content as a file in the browser
@@ -11,18 +11,16 @@ class WebFileDownloader {
     required String filename,
     String mimeType = 'text/plain;charset=utf-8',
   }) {
-    if (!kIsWeb) return;
-    try {
-      final bytes = utf8.encode(content);
-      final blob = html.Blob([bytes], mimeType);
-      final url = html.Url.createObjectUrlFromBlob(blob);
-      html.AnchorElement(href: url)
-        ..setAttribute('download', filename)
-        ..click();
-      html.Url.revokeObjectUrl(url);
-    } catch (e) {
-      debugPrint('Failed to download file in web: $e');
-    }
+    platformDownloadString(
+      content: content,
+      filename: filename,
+      mimeType: mimeType,
+    );
+  }
+
+  /// Open a printable window and trigger native browser print/save-to-PDF
+  static void printHtml(String htmlContent) {
+    platformPrintHtml(htmlContent);
   }
 
   /// Generate a formal printable HTML payslip document that can be printed or saved as PDF
@@ -153,8 +151,8 @@ class WebFileDownloader {
     <table class="header-table">
       <tr>
         <td>
-          <div class="company-name">LOGILEAD TECHNOLOGIES PVT. LTD.</div>
-          <div class="company-sub">Express Cargo & Logistics Park, Andheri East, Mumbai 400069 • www.logilead.com</div>
+          <div class="company-name">ITD TECHNOLOGIES PVT. LTD.</div>
+          <div class="company-sub">Intelligent Technology Development • ITDhrms Enterprise Portal</div>
         </td>
         <td style="text-align: right;">
           <span class="badge">OFFICIAL SALARY VOUCHER</span>
@@ -256,12 +254,12 @@ class WebFileDownloader {
 
     <div class="footer">
       <div>
-        <div>Generated electronically via LogiLead Corporate HRMS Portal.</div>
+        <div>Generated electronically via ITDhrms Corporate Portal.</div>
         <div>This is a computer-generated voucher and does not require a physical signature.</div>
       </div>
       <div class="stamp-box">
         ✓ Authorized Payroll Disbursed<br>
-        <span style="font-size: 10px; color: #64748b;">LogiLead Finance Dept</span>
+        <span style="font-size: 10px; color: #64748b;">ITDhrms Finance Dept</span>
       </div>
     </div>
   </div>
@@ -277,5 +275,77 @@ class WebFileDownloader {
 </body>
 </html>
 ''';
+  }
+
+  /// Export client tickets as a clean, compliant CSV file
+  static void exportTicketsToCsv(List<ClientTicket> tickets, {String? filename}) {
+    final buffer = StringBuffer();
+    // CSV Header
+    buffer.writeln(
+      '"Case No","Title","Client","Status","Priority","Category","Ticket Type","Sub Type","Assigned Developer","Admin","QA Tester","Created Date","PR Link"',
+    );
+
+    for (final t in tickets) {
+      final caseNo = _escapeCsv(t.ticketNumber);
+      final title = _escapeCsv(t.title);
+      final client = _escapeCsv(t.clientName);
+      final status = _escapeCsv(t.status);
+      final priority = _escapeCsv(t.priority);
+      final category = _escapeCsv(t.category);
+      final type = _escapeCsv(t.ticketType);
+      final subType = _escapeCsv(t.ticketSubType);
+      final dev = _escapeCsv(t.developerName.isEmpty ? 'Unassigned' : t.developerName);
+      final admin = _escapeCsv(t.adminAssigned.isEmpty ? 'Pending' : t.adminAssigned);
+      final qa = _escapeCsv(t.testerName.isEmpty ? 'Pending' : t.testerName);
+      final created = _escapeCsv(t.createdAt.toIso8601String().split('T').first);
+      final pr = _escapeCsv(t.pullRequestLink);
+
+      buffer.writeln(
+        '$caseNo,$title,$client,$status,$priority,$category,$type,$subType,$dev,$admin,$qa,$created,$pr',
+      );
+    }
+
+    final dateStr = DateTime.now().toIso8601String().split('T').first;
+    downloadString(
+      content: buffer.toString(),
+      filename: filename ?? 'ITD_Cases_Export_$dateStr.csv',
+      mimeType: 'text/csv;charset=utf-8',
+    );
+  }
+
+  static String _escapeCsv(String val) {
+    return '"${val.replaceAll('"', '""')}"';
+  }
+
+  /// Open native browser file picker and return file name and base64 dataUrl
+  static Future<WebPickedFile?> pickFile({List<String>? acceptedExtensions}) {
+    return platformPickFile(acceptedExtensions: acceptedExtensions);
+  }
+}
+
+class WebPickedFile {
+  final String name;
+  final int size; // bytes
+  final String? dataUrl;
+
+  WebPickedFile({
+    required this.name,
+    required this.size,
+    this.dataUrl,
+  });
+
+  String get readableSize {
+    if (size < 1024) return '$size B';
+    if (size < 1024 * 1024) return '${(size / 1024).toStringAsFixed(1)} KB';
+    return '${(size / (1024 * 1024)).toStringAsFixed(1)} MB';
+  }
+
+  bool get isImage {
+    final lower = name.toLowerCase();
+    return lower.endsWith('.png') ||
+        lower.endsWith('.jpg') ||
+        lower.endsWith('.jpeg') ||
+        lower.endsWith('.webp') ||
+        lower.endsWith('.gif');
   }
 }

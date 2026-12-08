@@ -322,6 +322,245 @@ class Endpoints extends _i1.EndpointDispatch {
                 params['reason'],
               ),
         ),
+        'recordPunchIn': _i1.MethodConnector(
+          name: 'recordPunchIn',
+          params: {
+            'employeeCode': _i1.ParameterDescription(
+              name: 'employeeCode',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'timestampIso': _i1.ParameterDescription(
+              name: 'timestampIso',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'dateStr': _i1.ParameterDescription(
+              name: 'dateStr',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['hrms'] as _i2.HrmsEndpoint).recordPunchIn(
+                session,
+                params['employeeCode'],
+                params['timestampIso'],
+                params['dateStr'],
+              ),
+        ),
+        'recordPunchOut': _i1.MethodConnector(
+          name: 'recordPunchOut',
+          params: {
+            'employeeCode': _i1.ParameterDescription(
+              name: 'employeeCode',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'timestampIso': _i1.ParameterDescription(
+              name: 'timestampIso',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'dateStr': _i1.ParameterDescription(
+              name: 'dateStr',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['hrms'] as _i2.HrmsEndpoint).recordPunchOut(
+                session,
+                params['employeeCode'],
+                params['timestampIso'],
+                params['dateStr'],
+              ),
+        ),
+        'recordBreakStart': _i1.MethodConnector(
+          name: 'recordBreakStart',
+          params: {
+            'employeeCode': _i1.ParameterDescription(
+              name: 'employeeCode',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'timestampIso': _i1.ParameterDescription(
+              name: 'timestampIso',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'dateStr': _i1.ParameterDescription(
+              name: 'dateStr',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['hrms'] as _i2.HrmsEndpoint).recordBreakStart(
+                    session,
+                    params['employeeCode'],
+                    params['timestampIso'],
+                    params['dateStr'],
+                  ),
+        ),
+        'recordBreakEnd': _i1.MethodConnector(
+          name: 'recordBreakEnd',
+          params: {
+            'employeeCode': _i1.ParameterDescription(
+              name: 'employeeCode',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'timestampIso': _i1.ParameterDescription(
+              name: 'timestampIso',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'dateStr': _i1.ParameterDescription(
+              name: 'dateStr',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['hrms'] as _i2.HrmsEndpoint).recordBreakEnd(
+                session,
+                params['employeeCode'],
+                params['timestampIso'],
+                params['dateStr'],
+              ),
+        ),
+        'getAttendanceSummary': _i1.MethodConnector(
+          name: 'getAttendanceSummary',
+          params: {
+            'employeeCode': _i1.ParameterDescription(
+              name: 'employeeCode',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'dateStr': _i1.ParameterDescription(
+              name: 'dateStr',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['hrms'] as _i2.HrmsEndpoint).getAttendanceSummary(
+                    session,
+                    params['employeeCode'],
+                    params['dateStr'],
+                  ),
+        ),
+        'getAttendanceEvents': _i1.MethodConnector(
+          name: 'getAttendanceEvents',
+          params: {
+            'employeeCode': _i1.ParameterDescription(
+              name: 'employeeCode',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'dateStr': _i1.ParameterDescription(
+              name: 'dateStr',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['hrms'] as _i2.HrmsEndpoint).getAttendanceEvents(
+                    session,
+                    params['employeeCode'],
+                    params['dateStr'],
+                  ),
+        ),
+        'getRoleBasedLeaves': _i1.MethodConnector(
+          name: 'getRoleBasedLeaves',
+          params: {
+            'callerCode': _i1.ParameterDescription(
+              name: 'callerCode',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'callerRole': _i1.ParameterDescription(
+              name: 'callerRole',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['hrms'] as _i2.HrmsEndpoint).getRoleBasedLeaves(
+                    session,
+                    params['callerCode'],
+                    params['callerRole'],
+                  ),
+        ),
+        'reviewLeaveApplication': _i1.MethodConnector(
+          name: 'reviewLeaveApplication',
+          params: {
+            'leaveId': _i1.ParameterDescription(
+              name: 'leaveId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+            'callerCode': _i1.ParameterDescription(
+              name: 'callerCode',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'callerRole': _i1.ParameterDescription(
+              name: 'callerRole',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'action': _i1.ParameterDescription(
+              name: 'action',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'commentOrReason': _i1.ParameterDescription(
+              name: 'commentOrReason',
+              type: _i1.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['hrms'] as _i2.HrmsEndpoint)
+                  .reviewLeaveApplication(
+                    session,
+                    params['leaveId'],
+                    params['callerCode'],
+                    params['callerRole'],
+                    params['action'],
+                    params['commentOrReason'],
+                  ),
+        ),
         'getEmployees': _i1.MethodConnector(
           name: 'getEmployees',
           params: {},
@@ -980,8 +1219,8 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async =>
-                  (endpoints['hrms'] as _i2.HrmsEndpoint).getAnnualLeavePolicies(session),
+              ) async => (endpoints['hrms'] as _i2.HrmsEndpoint)
+                  .getAnnualLeavePolicies(session),
         ),
         'updateAnnualLeavePolicies': _i1.MethodConnector(
           name: 'updateAnnualLeavePolicies',
@@ -996,10 +1235,11 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['hrms'] as _i2.HrmsEndpoint).updateAnnualLeavePolicies(
-                session,
-                params['policiesJson'],
-              ),
+              ) async => (endpoints['hrms'] as _i2.HrmsEndpoint)
+                  .updateAnnualLeavePolicies(
+                    session,
+                    params['policiesJson'],
+                  ),
         ),
         'deleteAnnualLeavePolicy': _i1.MethodConnector(
           name: 'deleteAnnualLeavePolicy',
@@ -1014,228 +1254,17 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['hrms'] as _i2.HrmsEndpoint).deleteAnnualLeavePolicy(
-                session,
-                params['category'],
-              ),
+              ) async => (endpoints['hrms'] as _i2.HrmsEndpoint)
+                  .deleteAnnualLeavePolicy(
+                    session,
+                    params['category'],
+                  ),
         ),
-        'recordPunchIn': _i1.MethodConnector(
-          name: 'recordPunchIn',
+        'getExpenseClaims': _i1.MethodConnector(
+          name: 'getExpenseClaims',
           params: {
             'employeeCode': _i1.ParameterDescription(
               name: 'employeeCode',
-              type: _i1.getType<String>(),
-              nullable: false,
-            ),
-            'timestampIso': _i1.ParameterDescription(
-              name: 'timestampIso',
-              type: _i1.getType<String>(),
-              nullable: false,
-            ),
-            'dateStr': _i1.ParameterDescription(
-              name: 'dateStr',
-              type: _i1.getType<String>(),
-              nullable: false,
-            ),
-          },
-          call:
-              (
-                _i1.Session session,
-                Map<String, dynamic> params,
-              ) async => (endpoints['hrms'] as _i2.HrmsEndpoint).recordPunchIn(
-                session,
-                params['employeeCode'],
-                params['timestampIso'],
-                params['dateStr'],
-              ),
-        ),
-        'recordPunchOut': _i1.MethodConnector(
-          name: 'recordPunchOut',
-          params: {
-            'employeeCode': _i1.ParameterDescription(
-              name: 'employeeCode',
-              type: _i1.getType<String>(),
-              nullable: false,
-            ),
-            'timestampIso': _i1.ParameterDescription(
-              name: 'timestampIso',
-              type: _i1.getType<String>(),
-              nullable: false,
-            ),
-            'dateStr': _i1.ParameterDescription(
-              name: 'dateStr',
-              type: _i1.getType<String>(),
-              nullable: false,
-            ),
-          },
-          call:
-              (
-                _i1.Session session,
-                Map<String, dynamic> params,
-              ) async => (endpoints['hrms'] as _i2.HrmsEndpoint).recordPunchOut(
-                session,
-                params['employeeCode'],
-                params['timestampIso'],
-                params['dateStr'],
-              ),
-        ),
-        'recordBreakStart': _i1.MethodConnector(
-          name: 'recordBreakStart',
-          params: {
-            'employeeCode': _i1.ParameterDescription(
-              name: 'employeeCode',
-              type: _i1.getType<String>(),
-              nullable: false,
-            ),
-            'timestampIso': _i1.ParameterDescription(
-              name: 'timestampIso',
-              type: _i1.getType<String>(),
-              nullable: false,
-            ),
-            'dateStr': _i1.ParameterDescription(
-              name: 'dateStr',
-              type: _i1.getType<String>(),
-              nullable: false,
-            ),
-          },
-          call:
-              (
-                _i1.Session session,
-                Map<String, dynamic> params,
-              ) async => (endpoints['hrms'] as _i2.HrmsEndpoint).recordBreakStart(
-                session,
-                params['employeeCode'],
-                params['timestampIso'],
-                params['dateStr'],
-              ),
-        ),
-        'recordBreakEnd': _i1.MethodConnector(
-          name: 'recordBreakEnd',
-          params: {
-            'employeeCode': _i1.ParameterDescription(
-              name: 'employeeCode',
-              type: _i1.getType<String>(),
-              nullable: false,
-            ),
-            'timestampIso': _i1.ParameterDescription(
-              name: 'timestampIso',
-              type: _i1.getType<String>(),
-              nullable: false,
-            ),
-            'dateStr': _i1.ParameterDescription(
-              name: 'dateStr',
-              type: _i1.getType<String>(),
-              nullable: false,
-            ),
-          },
-          call:
-              (
-                _i1.Session session,
-                Map<String, dynamic> params,
-              ) async => (endpoints['hrms'] as _i2.HrmsEndpoint).recordBreakEnd(
-                session,
-                params['employeeCode'],
-                params['timestampIso'],
-                params['dateStr'],
-              ),
-        ),
-        'getAttendanceSummary': _i1.MethodConnector(
-          name: 'getAttendanceSummary',
-          params: {
-            'employeeCode': _i1.ParameterDescription(
-              name: 'employeeCode',
-              type: _i1.getType<String>(),
-              nullable: false,
-            ),
-            'dateStr': _i1.ParameterDescription(
-              name: 'dateStr',
-              type: _i1.getType<String>(),
-              nullable: false,
-            ),
-          },
-          call:
-              (
-                _i1.Session session,
-                Map<String, dynamic> params,
-              ) async => (endpoints['hrms'] as _i2.HrmsEndpoint).getAttendanceSummary(
-                session,
-                params['employeeCode'],
-                params['dateStr'],
-              ),
-        ),
-        'getAttendanceEvents': _i1.MethodConnector(
-          name: 'getAttendanceEvents',
-          params: {
-            'employeeCode': _i1.ParameterDescription(
-              name: 'employeeCode',
-              type: _i1.getType<String>(),
-              nullable: false,
-            ),
-            'dateStr': _i1.ParameterDescription(
-              name: 'dateStr',
-              type: _i1.getType<String>(),
-              nullable: false,
-            ),
-          },
-          call:
-              (
-                _i1.Session session,
-                Map<String, dynamic> params,
-              ) async => (endpoints['hrms'] as _i2.HrmsEndpoint).getAttendanceEvents(
-                session,
-                params['employeeCode'],
-                params['dateStr'],
-              ),
-        ),
-        'getRoleBasedLeaves': _i1.MethodConnector(
-          name: 'getRoleBasedLeaves',
-          params: {
-            'callerCode': _i1.ParameterDescription(
-              name: 'callerCode',
-              type: _i1.getType<String>(),
-              nullable: false,
-            ),
-            'callerRole': _i1.ParameterDescription(
-              name: 'callerRole',
-              type: _i1.getType<String>(),
-              nullable: false,
-            ),
-          },
-          call:
-              (
-                _i1.Session session,
-                Map<String, dynamic> params,
-              ) async => (endpoints['hrms'] as _i2.HrmsEndpoint).getRoleBasedLeaves(
-                session,
-                params['callerCode'],
-                params['callerRole'],
-              ),
-        ),
-        'reviewLeaveApplication': _i1.MethodConnector(
-          name: 'reviewLeaveApplication',
-          params: {
-            'leaveId': _i1.ParameterDescription(
-              name: 'leaveId',
-              type: _i1.getType<int>(),
-              nullable: false,
-            ),
-            'callerCode': _i1.ParameterDescription(
-              name: 'callerCode',
-              type: _i1.getType<String>(),
-              nullable: false,
-            ),
-            'callerRole': _i1.ParameterDescription(
-              name: 'callerRole',
-              type: _i1.getType<String>(),
-              nullable: false,
-            ),
-            'action': _i1.ParameterDescription(
-              name: 'action',
-              type: _i1.getType<String>(),
-              nullable: false,
-            ),
-            'commentOrReason': _i1.ParameterDescription(
-              name: 'commentOrReason',
               type: _i1.getType<String?>(),
               nullable: true,
             ),
@@ -1244,14 +1273,190 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['hrms'] as _i2.HrmsEndpoint).reviewLeaveApplication(
-                session,
-                params['leaveId'],
-                params['callerCode'],
-                params['callerRole'],
-                params['action'],
-                params['commentOrReason'],
-              ),
+              ) async =>
+                  (endpoints['hrms'] as _i2.HrmsEndpoint).getExpenseClaims(
+                    session,
+                    employeeCode: params['employeeCode'],
+                  ),
+        ),
+        'submitExpenseClaim': _i1.MethodConnector(
+          name: 'submitExpenseClaim',
+          params: {
+            'employeeCode': _i1.ParameterDescription(
+              name: 'employeeCode',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'employeeName': _i1.ParameterDescription(
+              name: 'employeeName',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'title': _i1.ParameterDescription(
+              name: 'title',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'category': _i1.ParameterDescription(
+              name: 'category',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'amount': _i1.ParameterDescription(
+              name: 'amount',
+              type: _i1.getType<double>(),
+              nullable: false,
+            ),
+            'expenseDate': _i1.ParameterDescription(
+              name: 'expenseDate',
+              type: _i1.getType<DateTime>(),
+              nullable: false,
+            ),
+            'notes': _i1.ParameterDescription(
+              name: 'notes',
+              type: _i1.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['hrms'] as _i2.HrmsEndpoint).submitExpenseClaim(
+                    session,
+                    employeeCode: params['employeeCode'],
+                    employeeName: params['employeeName'],
+                    title: params['title'],
+                    category: params['category'],
+                    amount: params['amount'],
+                    expenseDate: params['expenseDate'],
+                    notes: params['notes'],
+                  ),
+        ),
+        'reviewExpenseClaim': _i1.MethodConnector(
+          name: 'reviewExpenseClaim',
+          params: {
+            'claimId': _i1.ParameterDescription(
+              name: 'claimId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+            'status': _i1.ParameterDescription(
+              name: 'status',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'reviewedBy': _i1.ParameterDescription(
+              name: 'reviewedBy',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['hrms'] as _i2.HrmsEndpoint).reviewExpenseClaim(
+                    session,
+                    claimId: params['claimId'],
+                    status: params['status'],
+                    reviewedBy: params['reviewedBy'],
+                  ),
+        ),
+        'getOnboardingTasks': _i1.MethodConnector(
+          name: 'getOnboardingTasks',
+          params: {
+            'employeeCode': _i1.ParameterDescription(
+              name: 'employeeCode',
+              type: _i1.getType<String?>(),
+              nullable: true,
+            ),
+            'flowType': _i1.ParameterDescription(
+              name: 'flowType',
+              type: _i1.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['hrms'] as _i2.HrmsEndpoint).getOnboardingTasks(
+                    session,
+                    employeeCode: params['employeeCode'],
+                    flowType: params['flowType'],
+                  ),
+        ),
+        'createOnboardingTask': _i1.MethodConnector(
+          name: 'createOnboardingTask',
+          params: {
+            'employeeCode': _i1.ParameterDescription(
+              name: 'employeeCode',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'employeeName': _i1.ParameterDescription(
+              name: 'employeeName',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'flowType': _i1.ParameterDescription(
+              name: 'flowType',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'taskTitle': _i1.ParameterDescription(
+              name: 'taskTitle',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'assignedTo': _i1.ParameterDescription(
+              name: 'assignedTo',
+              type: _i1.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['hrms'] as _i2.HrmsEndpoint).createOnboardingTask(
+                    session,
+                    employeeCode: params['employeeCode'],
+                    employeeName: params['employeeName'],
+                    flowType: params['flowType'],
+                    taskTitle: params['taskTitle'],
+                    assignedTo: params['assignedTo'],
+                  ),
+        ),
+        'toggleOnboardingTask': _i1.MethodConnector(
+          name: 'toggleOnboardingTask',
+          params: {
+            'taskId': _i1.ParameterDescription(
+              name: 'taskId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+            'isCompleted': _i1.ParameterDescription(
+              name: 'isCompleted',
+              type: _i1.getType<bool>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['hrms'] as _i2.HrmsEndpoint).toggleOnboardingTask(
+                    session,
+                    taskId: params['taskId'],
+                    isCompleted: params['isCompleted'],
+                  ),
         ),
       },
     );

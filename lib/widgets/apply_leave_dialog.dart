@@ -26,6 +26,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
   bool _isLoadingBalances = true;
   int _earnedLeaveTimesUsed = 0;
   String _employeeRole = 'Employee';
+  String? _reportingManagerName;
 
   final Map<String, double> _balances = {
     'Casual Leave': 12.0,
@@ -34,6 +35,20 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
     'Compensatory Off': 3.0,
     'Leave Without Pay (LWP)': 0.0,
   };
+  final Map<String, double> _quotas = {
+    'Casual Leave': 12.0,
+    'Sick Leave': 7.0,
+    'Earned Leave': 15.0,
+    'Compensatory Off': 3.0,
+    'Leave Without Pay (LWP)': 0.0,
+  };
+  final List<String> _leaveTypes = [
+    'Casual Leave',
+    'Sick Leave',
+    'Earned Leave',
+    'Leave Without Pay (LWP)',
+    'Compensatory Off',
+  ];
 
   @override
   void initState() {
@@ -50,19 +65,41 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
         serverpod.getLeaveSummaries(employeeCode: empCode),
         serverpod.getLeaveApplications(employeeCode: empCode),
         serverpod.getEmployees(),
+        serverpod.getAnnualLeavePolicies(),
       ]);
 
       final summaries = results[0] as List<LeaveSummary>;
       final records = results[1] as List<LeaveRecord>;
       final employees = results[2] as List<EmployeeRecord>;
+      final policies = results[3] as List<Map<String, dynamic>>;
 
       if (mounted) {
         setState(() {
           for (final s in summaries) {
             _balances[s.category] = s.remaining;
+            _quotas[s.category] = s.totalQuotas;
             if (s.category.toLowerCase().contains('privilege')) {
               _balances['Earned Leave'] = s.remaining;
+              _quotas['Earned Leave'] = s.totalQuotas;
             }
+          }
+
+          for (final p in policies) {
+            final cat = p['category']?.toString() ?? '';
+            final q = double.tryParse(p['quota']?.toString() ?? '0') ?? 0.0;
+            if (cat.isNotEmpty) {
+              _quotas[cat] = q;
+              if (!_balances.containsKey(cat)) {
+                _balances[cat] = q;
+              }
+              if (!_leaveTypes.contains(cat)) {
+                _leaveTypes.add(cat);
+              }
+            }
+          }
+
+          if (!_leaveTypes.contains(_leaveType) && _leaveTypes.isNotEmpty) {
+            _leaveType = _leaveTypes.first;
           }
 
           // Count how many times Earned Leave has been applied in the current calendar year
@@ -74,7 +111,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
             return isEl && isYear && isValid;
           }).length;
 
-          // Identify employee role
+          // Identify employee role and supervisor
           final myEmp = employees.firstWhere(
             (e) => e.code == empCode,
             orElse: () => EmployeeRecord(
@@ -88,6 +125,26 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
             ),
           );
           _employeeRole = myEmp.role;
+
+          String? mgrCode;
+          if (myEmp.branchLocation != null && myEmp.branchLocation!.contains('manager:')) {
+            mgrCode = myEmp.branchLocation!.split('manager:').last.trim();
+          }
+          if (mgrCode == null && empCode.toUpperCase() == 'ITD002') {
+            mgrCode = 'ITD001';
+          }
+          if (mgrCode != null && mgrCode.isNotEmpty) {
+            final mgr = employees.where((e) => e.code.toUpperCase() == mgrCode!.toUpperCase()).firstOrNull;
+            if (mgr != null) {
+              final parts = mgr.name.trim().split(' ');
+              final shortName = parts.length > 1 ? '${parts.first} ${parts.last[0]}.' : mgr.name;
+              _reportingManagerName = shortName;
+            } else {
+              _reportingManagerName = 'Pratik N.';
+            }
+          } else {
+            _reportingManagerName = 'Pratik N.';
+          }
         });
       }
     } catch (e) {
@@ -217,7 +274,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
                 Expanded(
                   child: Text(
                     'Leave application for $totalDays day(s) submitted for $approvalTarget!',
-                    style: GoogleFonts.inter(fontSize: 13, color: Colors.white),
+                    style: GoogleFonts.poppins(fontSize: 13, color: Colors.white),
                   ),
                 ),
               ],
@@ -285,7 +342,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
                         children: [
                           Text(
                             'Apply for Leave',
-                            style: GoogleFonts.inter(
+                            style: GoogleFonts.poppins(
                               fontSize: 17,
                               fontWeight: FontWeight.w700,
                               color: AppColors.textDark,
@@ -293,7 +350,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
                           ),
                           Text(
                             'Company Hierarchy Multi-Tier Approval Flow',
-                            style: GoogleFonts.inter(fontSize: 11, color: AppColors.textMuted),
+                            style: GoogleFonts.poppins(fontSize: 11, color: AppColors.textMuted),
                           ),
                         ],
                       ),
@@ -324,7 +381,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
                         const SizedBox(width: 6),
                         Text(
                           'Approval Hierarchy Route:',
-                          style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.textDark),
+                          style: GoogleFonts.poppins(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.textDark),
                         ),
                       ],
                     ),
@@ -332,13 +389,13 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
                     Row(
                       children: [
                         if (!_isSeniorOrManager) ...[
-                          _buildHierarchyBadge('L1: Senior Lead (Anant G.)'),
+                          _buildHierarchyBadge('L1: Senior Lead (${_reportingManagerName ?? "Pratik N."})'),
                           const SizedBox(width: 6),
                           const Icon(Icons.arrow_forward_rounded, size: 12, color: AppColors.textMuted),
                           const SizedBox(width: 6),
-                          _buildHierarchyBadge('L2: Manager (Vikram M.)'),
+                          _buildHierarchyBadge('L2: Admin / HR Operations'),
                         ] else ...[
-                          _buildHierarchyBadge('L1: Manager (Vikram M.)'),
+                          _buildHierarchyBadge('L1: Admin / HR Operations'),
                         ],
                       ],
                     ),
@@ -351,7 +408,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
               // Leave Type Dropdown
               Text(
                 'Leave Category *',
-                style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textMuted),
+                style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textMuted),
               ),
               const SizedBox(height: 6),
               Container(
@@ -364,14 +421,8 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
                   child: DropdownButton<String>(
                     value: _leaveType,
                     isExpanded: true,
-                    style: GoogleFonts.inter(fontSize: 13, color: AppColors.textDark),
-                    items: [
-                      'Casual Leave',
-                      'Sick Leave',
-                      'Earned Leave',
-                      'Leave Without Pay (LWP)',
-                      'Compensatory Off',
-                    ]
+                    style: GoogleFonts.poppins(fontSize: 13, color: AppColors.textDark),
+                    items: _leaveTypes
                         .map((e) => DropdownMenuItem(value: e, child: Text(e)))
                         .toList(),
                     onChanged: (val) {
@@ -387,10 +438,10 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
                 Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    color: _earnedLeaveTimesUsed >= 3 ? const Color(0xFFFEF2F2) : const Color(0xFFEFF6FF),
+                    color: _earnedLeaveTimesUsed >= 3 ? const Color(0xFFFEF2F2) : const Color(0xFFF1F5F9),
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
-                      color: _earnedLeaveTimesUsed >= 3 ? const Color(0xFFFECACA) : const Color(0xFFBFDBFE),
+                      color: _earnedLeaveTimesUsed >= 3 ? const Color(0xFFFECACA) : const Color(0xFFCBD5E1),
                     ),
                   ),
                   child: Row(
@@ -407,7 +458,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
                           children: [
                             Text(
                               'Earned Leave Policy: Max 3 times per calendar year',
-                              style: GoogleFonts.inter(
+                              style: GoogleFonts.poppins(
                                 fontSize: 11,
                                 fontWeight: FontWeight.w700,
                                 color: _earnedLeaveTimesUsed >= 3 ? AppColors.absentRed : const Color(0xFF1E40AF),
@@ -418,7 +469,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
                               _earnedLeaveTimesUsed >= 3
                                   ? 'Annual limit reached! You have utilized 3 of 3 applications for 2026.'
                                   : 'Yearly Usage: $_earnedLeaveTimesUsed of 3 applications used (${3 - _earnedLeaveTimesUsed} remaining)',
-                              style: GoogleFonts.inter(
+                              style: GoogleFonts.poppins(
                                 fontSize: 11,
                                 color: _earnedLeaveTimesUsed >= 3 ? AppColors.absentRed : const Color(0xFF1E3A8A),
                               ),
@@ -439,7 +490,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
                   children: [
                     Text(
                       'Available Balance:',
-                      style: GoogleFonts.inter(fontSize: 12, color: AppColors.textMuted),
+                      style: GoogleFonts.poppins(fontSize: 12, color: AppColors.textMuted),
                     ),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
@@ -450,8 +501,10 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: Text(
-                        _isLoadingBalances ? 'Checking...' : '$available Days Remaining',
-                        style: GoogleFonts.inter(
+                        _isLoadingBalances
+                            ? 'Checking...'
+                            : '${available.toStringAsFixed(1)} of ${(_quotas[_leaveType] ?? available).toStringAsFixed(0)} Days Remaining',
+                        style: GoogleFonts.poppins(
                           fontSize: 11,
                           fontWeight: FontWeight.w600,
                           color: available > 0 ? AppColors.presentGreen : AppColors.absentRed,
@@ -474,7 +527,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
                       const SizedBox(width: 6),
                       Text(
                         'Unpaid Leave: Salary deduction applies for approved LWP days.',
-                        style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF92400E)),
+                        style: GoogleFonts.poppins(fontSize: 11, color: const Color(0xFF92400E)),
                       ),
                     ],
                   ),
@@ -505,7 +558,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
                   const SizedBox(width: 8),
                   Text(
                     'Apply for Half Day (0.5 Day)',
-                    style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textDark),
+                    style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textDark),
                   ),
                 ],
               ),
@@ -525,7 +578,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
                     children: [
                       Text(
                         'Select Half Day Session *',
-                        style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.textMuted),
+                        style: GoogleFonts.poppins(fontSize: 11, fontWeight: FontWeight.w700, color: AppColors.textMuted),
                       ),
                       const SizedBox(height: 6),
                       Row(
@@ -565,7 +618,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
                       children: [
                         Text(
                           _isHalfDay ? 'Leave Date' : 'Start Date',
-                          style: GoogleFonts.inter(fontSize: 12, color: AppColors.textMuted),
+                          style: GoogleFonts.poppins(fontSize: 12, color: AppColors.textMuted),
                         ),
                         const SizedBox(height: 6),
                         InkWell(
@@ -582,7 +635,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
                               children: [
                                 Text(
                                   DateFormat('dd MMM yyyy').format(_startDate),
-                                  style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500),
+                                  style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w500),
                                 ),
                                 const Icon(Icons.calendar_today, size: 14, color: AppColors.logiBlue),
                               ],
@@ -600,7 +653,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
                         children: [
                           Text(
                             'End Date',
-                            style: GoogleFonts.inter(fontSize: 12, color: AppColors.textMuted),
+                            style: GoogleFonts.poppins(fontSize: 12, color: AppColors.textMuted),
                           ),
                           const SizedBox(height: 6),
                           InkWell(
@@ -617,7 +670,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
                                 children: [
                                   Text(
                                     DateFormat('dd MMM yyyy').format(_endDate),
-                                    style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w500),
+                                    style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w500),
                                   ),
                                   const Icon(Icons.calendar_today, size: 14, color: AppColors.logiBlue),
                                 ],
@@ -643,10 +696,10 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('Total Leave Duration:', style: GoogleFonts.inter(fontSize: 12, color: AppColors.textMuted)),
+                    Text('Total Leave Duration:', style: GoogleFonts.poppins(fontSize: 12, color: AppColors.textMuted)),
                     Text(
                       _isHalfDay ? '0.5 Day (Half Day)' : '$totalDays Day${totalDays > 1 ? "s" : ""}',
-                      style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.logiBlue),
+                      style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w700, color: AppColors.logiBlue),
                     ),
                   ],
                 ),
@@ -656,7 +709,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
               // Reason
               Text(
                 'Reason for Leave *',
-                style: GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textMuted),
+                style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w600, color: AppColors.textMuted),
               ),
               const SizedBox(height: 6),
               Container(
@@ -667,10 +720,10 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
                 child: TextField(
                   controller: _reasonController,
                   maxLines: 2,
-                  style: GoogleFonts.inter(fontSize: 13),
+                  style: GoogleFonts.poppins(fontSize: 13),
                   decoration: InputDecoration(
                     hintText: 'e.g. Attending family function / Medical consultation...',
-                    hintStyle: GoogleFonts.inter(fontSize: 12, color: AppColors.textLight),
+                    hintStyle: GoogleFonts.poppins(fontSize: 12, color: AppColors.textLight),
                     contentPadding: const EdgeInsets.all(12),
                     border: InputBorder.none,
                   ),
@@ -684,7 +737,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
                 children: [
                   TextButton(
                     onPressed: _isLoading ? null : () => Navigator.of(context).pop(),
-                    child: Text('Cancel', style: GoogleFonts.inter(color: AppColors.textMuted)),
+                    child: Text('Cancel', style: GoogleFonts.poppins(color: AppColors.textMuted)),
                   ),
                   const SizedBox(width: 12),
                   ElevatedButton(
@@ -703,7 +756,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
                           )
                         : Text(
                             _isEarnedLeaveExhausted ? 'Quota Reached (3/3)' : 'Submit Application',
-                            style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600),
+                            style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w600),
                           ),
                   ),
                 ],
@@ -724,7 +777,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
       ),
       child: Text(
         label,
-        style: GoogleFonts.inter(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.logiBlue),
+        style: GoogleFonts.poppins(fontSize: 11, fontWeight: FontWeight.w600, color: AppColors.logiBlue),
       ),
     );
   }
@@ -749,7 +802,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
           children: [
             Text(
               label,
-              style: GoogleFonts.inter(
+              style: GoogleFonts.poppins(
                 fontSize: 11,
                 fontWeight: FontWeight.w700,
                 color: selected ? Colors.white : AppColors.textDark,
@@ -758,7 +811,7 @@ class _ApplyLeaveDialogState extends State<ApplyLeaveDialog> {
             const SizedBox(height: 2),
             Text(
               time,
-              style: GoogleFonts.inter(
+              style: GoogleFonts.poppins(
                 fontSize: 10,
                 color: selected ? Colors.white.withValues(alpha: 0.85) : AppColors.textMuted,
               ),

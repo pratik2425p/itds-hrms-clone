@@ -39,6 +39,8 @@ dependencies:
   hrms_client:
     path: ../hrms/hrms_client
   serverpod_flutter: 3.4.12
+  shared_preferences: ^2.5.5
+  web: ^1.1.1
 
 dependency_overrides:
   flutter_secure_storage: ^10.0.0
@@ -67,6 +69,7 @@ flutter:
 
   assets:
     - assets/images/
+    - assets/images/itd_logo.png
     - assets/images/logilead_logo.png
 
   # An image asset can refer to one or more resolution-specific "variants", see

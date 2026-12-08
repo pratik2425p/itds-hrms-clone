@@ -19,24 +19,30 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
 import 'hrms/attendance_entry.dart' as _i5;
 import 'hrms/auth_response.dart' as _i6;
 import 'hrms/employee.dart' as _i7;
-import 'hrms/feed_entry.dart' as _i8;
-import 'hrms/holiday_entry.dart' as _i9;
-import 'hrms/leave_record.dart' as _i10;
-import 'hrms/leave_summary.dart' as _i11;
-import 'hrms/user_account.dart' as _i12;
-import 'package:hrms_server/src/generated/hrms/attendance_entry.dart' as _i13;
-import 'package:hrms_server/src/generated/hrms/leave_record.dart' as _i14;
-import 'package:hrms_server/src/generated/hrms/leave_summary.dart' as _i15;
-import 'package:hrms_server/src/generated/hrms/employee.dart' as _i16;
-import 'package:hrms_server/src/generated/hrms/holiday_entry.dart' as _i17;
-import 'package:hrms_server/src/generated/hrms/feed_entry.dart' as _i18;
+import 'hrms/expense_claim.dart' as _i8;
+import 'hrms/feed_entry.dart' as _i9;
+import 'hrms/holiday_entry.dart' as _i10;
+import 'hrms/leave_record.dart' as _i11;
+import 'hrms/leave_summary.dart' as _i12;
+import 'hrms/onboarding_task.dart' as _i13;
+import 'hrms/user_account.dart' as _i14;
+import 'package:hrms_server/src/generated/hrms/attendance_entry.dart' as _i15;
+import 'package:hrms_server/src/generated/hrms/leave_record.dart' as _i16;
+import 'package:hrms_server/src/generated/hrms/leave_summary.dart' as _i17;
+import 'package:hrms_server/src/generated/hrms/employee.dart' as _i18;
+import 'package:hrms_server/src/generated/hrms/holiday_entry.dart' as _i19;
+import 'package:hrms_server/src/generated/hrms/feed_entry.dart' as _i20;
+import 'package:hrms_server/src/generated/hrms/expense_claim.dart' as _i21;
+import 'package:hrms_server/src/generated/hrms/onboarding_task.dart' as _i22;
 export 'hrms/attendance_entry.dart';
 export 'hrms/auth_response.dart';
 export 'hrms/employee.dart';
+export 'hrms/expense_claim.dart';
 export 'hrms/feed_entry.dart';
 export 'hrms/holiday_entry.dart';
 export 'hrms/leave_record.dart';
 export 'hrms/leave_summary.dart';
+export 'hrms/onboarding_task.dart';
 export 'hrms/user_account.dart';
 
 class Protocol extends _i1.SerializationManagerServer {
@@ -245,6 +251,124 @@ class Protocol extends _i1.SerializationManagerServer {
           type: 'btree',
           isUnique: true,
           isPrimary: true,
+        ),
+      ],
+      managed: true,
+    ),
+    _i2.TableDefinition(
+      name: 'expense_claim',
+      dartName: 'ExpenseClaim',
+      schema: 'public',
+      module: 'hrms',
+      columns: [
+        _i2.ColumnDefinition(
+          name: 'id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'nextval(\'expense_claim_id_seq\'::regclass)',
+        ),
+        _i2.ColumnDefinition(
+          name: 'employeeCode',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'employeeName',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'title',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'category',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'amount',
+          columnType: _i2.ColumnType.doublePrecision,
+          isNullable: false,
+          dartType: 'double',
+        ),
+        _i2.ColumnDefinition(
+          name: 'expenseDate',
+          columnType: _i2.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _i2.ColumnDefinition(
+          name: 'notes',
+          columnType: _i2.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _i2.ColumnDefinition(
+          name: 'status',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'reviewedBy',
+          columnType: _i2.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _i2.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _i2.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _i2.IndexDefinition(
+          indexName: 'expense_claim_pkey',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'id',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: true,
+        ),
+        _i2.IndexDefinition(
+          indexName: 'expense_claim_emp_idx',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'employeeCode',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+        _i2.IndexDefinition(
+          indexName: 'expense_claim_status_idx',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'status',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
         ),
       ],
       managed: true,
@@ -460,6 +584,112 @@ class Protocol extends _i1.SerializationManagerServer {
       managed: true,
     ),
     _i2.TableDefinition(
+      name: 'onboarding_task',
+      dartName: 'OnboardingTask',
+      schema: 'public',
+      module: 'hrms',
+      columns: [
+        _i2.ColumnDefinition(
+          name: 'id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'nextval(\'onboarding_task_id_seq\'::regclass)',
+        ),
+        _i2.ColumnDefinition(
+          name: 'employeeCode',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'employeeName',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'flowType',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'taskTitle',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'assignedTo',
+          columnType: _i2.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _i2.ColumnDefinition(
+          name: 'isCompleted',
+          columnType: _i2.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+        ),
+        _i2.ColumnDefinition(
+          name: 'completedAt',
+          columnType: _i2.ColumnType.timestampWithoutTimeZone,
+          isNullable: true,
+          dartType: 'DateTime?',
+        ),
+        _i2.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _i2.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _i2.IndexDefinition(
+          indexName: 'onboarding_task_pkey',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'id',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: true,
+        ),
+        _i2.IndexDefinition(
+          indexName: 'onboarding_task_emp_idx',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'employeeCode',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+        _i2.IndexDefinition(
+          indexName: 'onboarding_task_type_idx',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'flowType',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _i2.TableDefinition(
       name: 'user_account',
       dartName: 'UserAccount',
       schema: 'public',
@@ -574,20 +804,26 @@ class Protocol extends _i1.SerializationManagerServer {
     if (t == _i7.EmployeeRecord) {
       return _i7.EmployeeRecord.fromJson(data) as T;
     }
-    if (t == _i8.FeedEntry) {
-      return _i8.FeedEntry.fromJson(data) as T;
+    if (t == _i8.ExpenseClaim) {
+      return _i8.ExpenseClaim.fromJson(data) as T;
     }
-    if (t == _i9.HolidayEntry) {
-      return _i9.HolidayEntry.fromJson(data) as T;
+    if (t == _i9.FeedEntry) {
+      return _i9.FeedEntry.fromJson(data) as T;
     }
-    if (t == _i10.LeaveRecord) {
-      return _i10.LeaveRecord.fromJson(data) as T;
+    if (t == _i10.HolidayEntry) {
+      return _i10.HolidayEntry.fromJson(data) as T;
     }
-    if (t == _i11.LeaveSummary) {
-      return _i11.LeaveSummary.fromJson(data) as T;
+    if (t == _i11.LeaveRecord) {
+      return _i11.LeaveRecord.fromJson(data) as T;
     }
-    if (t == _i12.UserAccount) {
-      return _i12.UserAccount.fromJson(data) as T;
+    if (t == _i12.LeaveSummary) {
+      return _i12.LeaveSummary.fromJson(data) as T;
+    }
+    if (t == _i13.OnboardingTask) {
+      return _i13.OnboardingTask.fromJson(data) as T;
+    }
+    if (t == _i14.UserAccount) {
+      return _i14.UserAccount.fromJson(data) as T;
     }
     if (t == _i1.getType<_i5.AttendanceEntry?>()) {
       return (data != null ? _i5.AttendanceEntry.fromJson(data) : null) as T;
@@ -598,53 +834,71 @@ class Protocol extends _i1.SerializationManagerServer {
     if (t == _i1.getType<_i7.EmployeeRecord?>()) {
       return (data != null ? _i7.EmployeeRecord.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i8.FeedEntry?>()) {
-      return (data != null ? _i8.FeedEntry.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i8.ExpenseClaim?>()) {
+      return (data != null ? _i8.ExpenseClaim.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i9.HolidayEntry?>()) {
-      return (data != null ? _i9.HolidayEntry.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i9.FeedEntry?>()) {
+      return (data != null ? _i9.FeedEntry.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i10.LeaveRecord?>()) {
-      return (data != null ? _i10.LeaveRecord.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i10.HolidayEntry?>()) {
+      return (data != null ? _i10.HolidayEntry.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i11.LeaveSummary?>()) {
-      return (data != null ? _i11.LeaveSummary.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i11.LeaveRecord?>()) {
+      return (data != null ? _i11.LeaveRecord.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i12.UserAccount?>()) {
-      return (data != null ? _i12.UserAccount.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i12.LeaveSummary?>()) {
+      return (data != null ? _i12.LeaveSummary.fromJson(data) : null) as T;
     }
-    if (t == List<_i13.AttendanceEntry>) {
+    if (t == _i1.getType<_i13.OnboardingTask?>()) {
+      return (data != null ? _i13.OnboardingTask.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i14.UserAccount?>()) {
+      return (data != null ? _i14.UserAccount.fromJson(data) : null) as T;
+    }
+    if (t == List<_i15.AttendanceEntry>) {
       return (data as List)
-              .map((e) => deserialize<_i13.AttendanceEntry>(e))
+              .map((e) => deserialize<_i15.AttendanceEntry>(e))
               .toList()
           as T;
     }
-    if (t == List<_i14.LeaveRecord>) {
+    if (t == List<_i16.LeaveRecord>) {
       return (data as List)
-              .map((e) => deserialize<_i14.LeaveRecord>(e))
+              .map((e) => deserialize<_i16.LeaveRecord>(e))
               .toList()
           as T;
     }
-    if (t == List<_i15.LeaveSummary>) {
+    if (t == List<_i17.LeaveSummary>) {
       return (data as List)
-              .map((e) => deserialize<_i15.LeaveSummary>(e))
+              .map((e) => deserialize<_i17.LeaveSummary>(e))
               .toList()
           as T;
     }
-    if (t == List<_i16.EmployeeRecord>) {
+    if (t == List<_i18.EmployeeRecord>) {
       return (data as List)
-              .map((e) => deserialize<_i16.EmployeeRecord>(e))
+              .map((e) => deserialize<_i18.EmployeeRecord>(e))
               .toList()
           as T;
     }
-    if (t == List<_i17.HolidayEntry>) {
+    if (t == List<_i19.HolidayEntry>) {
       return (data as List)
-              .map((e) => deserialize<_i17.HolidayEntry>(e))
+              .map((e) => deserialize<_i19.HolidayEntry>(e))
               .toList()
           as T;
     }
-    if (t == List<_i18.FeedEntry>) {
-      return (data as List).map((e) => deserialize<_i18.FeedEntry>(e)).toList()
+    if (t == List<_i20.FeedEntry>) {
+      return (data as List).map((e) => deserialize<_i20.FeedEntry>(e)).toList()
+          as T;
+    }
+    if (t == List<_i21.ExpenseClaim>) {
+      return (data as List)
+              .map((e) => deserialize<_i21.ExpenseClaim>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i22.OnboardingTask>) {
+      return (data as List)
+              .map((e) => deserialize<_i22.OnboardingTask>(e))
+              .toList()
           as T;
     }
     try {
@@ -664,11 +918,13 @@ class Protocol extends _i1.SerializationManagerServer {
       _i5.AttendanceEntry => 'AttendanceEntry',
       _i6.AuthResponse => 'AuthResponse',
       _i7.EmployeeRecord => 'EmployeeRecord',
-      _i8.FeedEntry => 'FeedEntry',
-      _i9.HolidayEntry => 'HolidayEntry',
-      _i10.LeaveRecord => 'LeaveRecord',
-      _i11.LeaveSummary => 'LeaveSummary',
-      _i12.UserAccount => 'UserAccount',
+      _i8.ExpenseClaim => 'ExpenseClaim',
+      _i9.FeedEntry => 'FeedEntry',
+      _i10.HolidayEntry => 'HolidayEntry',
+      _i11.LeaveRecord => 'LeaveRecord',
+      _i12.LeaveSummary => 'LeaveSummary',
+      _i13.OnboardingTask => 'OnboardingTask',
+      _i14.UserAccount => 'UserAccount',
       _ => null,
     };
   }
@@ -689,15 +945,19 @@ class Protocol extends _i1.SerializationManagerServer {
         return 'AuthResponse';
       case _i7.EmployeeRecord():
         return 'EmployeeRecord';
-      case _i8.FeedEntry():
+      case _i8.ExpenseClaim():
+        return 'ExpenseClaim';
+      case _i9.FeedEntry():
         return 'FeedEntry';
-      case _i9.HolidayEntry():
+      case _i10.HolidayEntry():
         return 'HolidayEntry';
-      case _i10.LeaveRecord():
+      case _i11.LeaveRecord():
         return 'LeaveRecord';
-      case _i11.LeaveSummary():
+      case _i12.LeaveSummary():
         return 'LeaveSummary';
-      case _i12.UserAccount():
+      case _i13.OnboardingTask():
+        return 'OnboardingTask';
+      case _i14.UserAccount():
         return 'UserAccount';
     }
     className = _i2.Protocol().getClassNameForObject(data);
@@ -730,20 +990,26 @@ class Protocol extends _i1.SerializationManagerServer {
     if (dataClassName == 'EmployeeRecord') {
       return deserialize<_i7.EmployeeRecord>(data['data']);
     }
+    if (dataClassName == 'ExpenseClaim') {
+      return deserialize<_i8.ExpenseClaim>(data['data']);
+    }
     if (dataClassName == 'FeedEntry') {
-      return deserialize<_i8.FeedEntry>(data['data']);
+      return deserialize<_i9.FeedEntry>(data['data']);
     }
     if (dataClassName == 'HolidayEntry') {
-      return deserialize<_i9.HolidayEntry>(data['data']);
+      return deserialize<_i10.HolidayEntry>(data['data']);
     }
     if (dataClassName == 'LeaveRecord') {
-      return deserialize<_i10.LeaveRecord>(data['data']);
+      return deserialize<_i11.LeaveRecord>(data['data']);
     }
     if (dataClassName == 'LeaveSummary') {
-      return deserialize<_i11.LeaveSummary>(data['data']);
+      return deserialize<_i12.LeaveSummary>(data['data']);
+    }
+    if (dataClassName == 'OnboardingTask') {
+      return deserialize<_i13.OnboardingTask>(data['data']);
     }
     if (dataClassName == 'UserAccount') {
-      return deserialize<_i12.UserAccount>(data['data']);
+      return deserialize<_i14.UserAccount>(data['data']);
     }
     if (dataClassName.startsWith('serverpod.')) {
       data['className'] = dataClassName.substring(10);
@@ -785,14 +1051,18 @@ class Protocol extends _i1.SerializationManagerServer {
         return _i5.AttendanceEntry.t;
       case _i7.EmployeeRecord:
         return _i7.EmployeeRecord.t;
-      case _i8.FeedEntry:
-        return _i8.FeedEntry.t;
-      case _i9.HolidayEntry:
-        return _i9.HolidayEntry.t;
-      case _i10.LeaveRecord:
-        return _i10.LeaveRecord.t;
-      case _i12.UserAccount:
-        return _i12.UserAccount.t;
+      case _i8.ExpenseClaim:
+        return _i8.ExpenseClaim.t;
+      case _i9.FeedEntry:
+        return _i9.FeedEntry.t;
+      case _i10.HolidayEntry:
+        return _i10.HolidayEntry.t;
+      case _i11.LeaveRecord:
+        return _i11.LeaveRecord.t;
+      case _i13.OnboardingTask:
+        return _i13.OnboardingTask.t;
+      case _i14.UserAccount:
+        return _i14.UserAccount.t;
     }
     return null;
   }

@@ -65,6 +65,11 @@ class Employee {
   final String branchLocation;
   final String email;
   final String position;
+  final String? reportingManagerCode;
+
+  String get cleanBranchLocation {
+    return branchLocation.split('|manager:').first.trim();
+  }
 
   Employee({
     required this.id,
@@ -79,6 +84,7 @@ class Employee {
     this.branchLocation = 'Mumbai; Mumbai; Maharashtra',
     this.email = 'pratik@codeqube.ai',
     this.position = 'Flutter Developer',
+    this.reportingManagerCode,
   });
 }
 

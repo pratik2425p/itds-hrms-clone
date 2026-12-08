@@ -85,10 +85,10 @@ class _MarkAttendanceDialogState extends State<MarkAttendanceDialog> {
                       Container(
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFEFF6FF),
+                          color: const Color(0xFFF1F5F9),
                           borderRadius: BorderRadius.circular(8),
                         ),
-                        child: const Icon(Icons.fingerprint_rounded, color: Color(0xFF2563EB), size: 20),
+                        child: const Icon(Icons.fingerprint_rounded, color: Color(0xFF1E3A8A), size: 20),
                       ),
                       const SizedBox(width: 12),
                       Column(
@@ -96,15 +96,15 @@ class _MarkAttendanceDialogState extends State<MarkAttendanceDialog> {
                         children: [
                           Text(
                             'Shift Attendance Check-In',
-                            style: GoogleFonts.outfit(
+                            style: GoogleFonts.poppins(
                               fontSize: 16,
                               fontWeight: FontWeight.w700,
                               color: AppColors.textDark,
                             ),
                           ),
                           Text(
-                            'LogiLead Workforce Verification',
-                            style: GoogleFonts.inter(
+                            'ITDhrms Workforce Verification',
+                            style: GoogleFonts.poppins(
                               fontSize: 11,
                               color: AppColors.textMuted,
                             ),
@@ -146,7 +146,7 @@ class _MarkAttendanceDialogState extends State<MarkAttendanceDialog> {
                   children: [
                     Text(
                       dateStr,
-                      style: GoogleFonts.inter(
+                      style: GoogleFonts.poppins(
                         fontSize: 12,
                         fontWeight: FontWeight.w500,
                         color: const Color(0xFF94A3B8),
@@ -187,7 +187,7 @@ class _MarkAttendanceDialogState extends State<MarkAttendanceDialog> {
                           const SizedBox(width: 6),
                           Text(
                             'General Shift: 09:30 AM - 06:30 PM',
-                            style: GoogleFonts.inter(
+                            style: GoogleFonts.poppins(
                               fontSize: 11,
                               fontWeight: FontWeight.w500,
                               color: const Color(0xFFE2E8F0),
@@ -216,7 +216,7 @@ class _MarkAttendanceDialogState extends State<MarkAttendanceDialog> {
                     const SizedBox(height: 6),
                     _buildInfoRow('Employee Code', AuthService().employeeCode),
                     const SizedBox(height: 6),
-                    _buildInfoRow('Location / Mode', 'LogiLead Corporate HQ (Verified IP)'),
+                    _buildInfoRow('Location / Mode', 'ITDhrms Corporate HQ (Verified IP)'),
                   ],
                 ),
               ),
@@ -236,7 +236,7 @@ class _MarkAttendanceDialogState extends State<MarkAttendanceDialog> {
                       ),
                       child: Text(
                         'Cancel',
-                        style: GoogleFonts.inter(
+                        style: GoogleFonts.poppins(
                           fontSize: 13,
                           fontWeight: FontWeight.w600,
                           color: AppColors.textDark,
@@ -249,7 +249,7 @@ class _MarkAttendanceDialogState extends State<MarkAttendanceDialog> {
                     child: ElevatedButton(
                       onPressed: _isSubmitting ? null : _handleCheckIn,
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF2563EB),
+                        backgroundColor: const Color(0xFF1E3A8A),
                         padding: const EdgeInsets.symmetric(vertical: 12),
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                         elevation: 2,
@@ -267,7 +267,7 @@ class _MarkAttendanceDialogState extends State<MarkAttendanceDialog> {
                                 const SizedBox(width: 6),
                                 Text(
                                   'Confirm Punch In',
-                                  style: GoogleFonts.inter(
+                                  style: GoogleFonts.poppins(
                                     fontSize: 13,
                                     fontWeight: FontWeight.w600,
                                     color: Colors.white,
@@ -310,7 +310,7 @@ class _MarkAttendanceDialogState extends State<MarkAttendanceDialog> {
       padding: const EdgeInsets.symmetric(horizontal: 6),
       child: Text(
         ':',
-        style: GoogleFonts.inter(
+        style: GoogleFonts.poppins(
           fontSize: 24,
           fontWeight: FontWeight.w700,
           color: const Color(0xFF38BDF8),
@@ -325,11 +325,11 @@ class _MarkAttendanceDialogState extends State<MarkAttendanceDialog> {
       children: [
         Text(
           label,
-          style: GoogleFonts.inter(fontSize: 11.5, color: AppColors.textMuted),
+          style: GoogleFonts.poppins(fontSize: 11.5, color: AppColors.textMuted),
         ),
         Text(
           value,
-          style: GoogleFonts.inter(fontSize: 11.5, fontWeight: FontWeight.w600, color: AppColors.textDark),
+          style: GoogleFonts.poppins(fontSize: 11.5, fontWeight: FontWeight.w600, color: AppColors.textDark),
         ),
       ],
     );

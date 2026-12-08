@@ -16,7 +16,7 @@ class LogiLeadLogo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Image.asset(
-      'assets/images/logilead_logo.png',
+      'assets/images/itd_logo.png',
       height: height,
       fit: BoxFit.contain,
       errorBuilder: (context, error, stackTrace) {
@@ -29,20 +29,20 @@ class LogiLeadLogo extends StatelessWidget {
           children: [
             RichText(
               text: TextSpan(
-                style: GoogleFonts.outfit(
+                style: GoogleFonts.poppins(
                   fontSize: height * 0.72,
                   fontWeight: FontWeight.w900,
                   letterSpacing: -0.5,
                 ),
                 children: [
                   TextSpan(
-                    text: 'Logi',
+                    text: 'ITD',
                     style: TextStyle(
                       color: isDark ? Colors.white : const Color(0xFF071739),
                     ),
                   ),
                   const TextSpan(
-                    text: 'Lead',
+                    text: 'hrms',
                     style: TextStyle(
                       color: Color(0xFF0066FF),
                     ),

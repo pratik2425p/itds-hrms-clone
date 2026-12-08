@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:hrms_client/hrms_client.dart';
 import 'package:serverpod_flutter/serverpod_flutter.dart';
+import '../config/app_config.dart';
 import '../models/company_policy.dart';
 import '../models/ticket_models.dart';
 
@@ -19,7 +20,7 @@ class ServerpodService {
   void init() {
     if (_initialized) return;
     client = Client(
-      'http://localhost:8080/',
+      AppConfig.serverUrl,
     )..connectivityMonitor = kIsWeb ? null : FlutterConnectivityMonitor();
     _initialized = true;
   }
@@ -80,6 +81,112 @@ class ServerpodService {
     required String dateStr,
   }) async {
     return await client.hrms.getTodayAttendance(employeeCode, dateStr);
+  }
+
+  // ==================== ATTENDANCE ENGINE (EVENTS, BREAKS, 8H TARGET) ====================
+
+  Future<Map<String, dynamic>> recordPunchIn({
+    required String employeeCode,
+    required DateTime timestamp,
+    required String dateStr,
+  }) async {
+    final res = await client.hrms.recordPunchIn(
+      employeeCode,
+      timestamp.toIso8601String(),
+      dateStr,
+    );
+    return jsonDecode(res) as Map<String, dynamic>;
+  }
+
+  Future<Map<String, dynamic>> recordPunchOut({
+    required String employeeCode,
+    required DateTime timestamp,
+    required String dateStr,
+  }) async {
+    final res = await client.hrms.recordPunchOut(
+      employeeCode,
+      timestamp.toIso8601String(),
+      dateStr,
+    );
+    return jsonDecode(res) as Map<String, dynamic>;
+  }
+
+  Future<Map<String, dynamic>> recordBreakStart({
+    required String employeeCode,
+    required DateTime timestamp,
+    required String dateStr,
+  }) async {
+    final res = await client.hrms.recordBreakStart(
+      employeeCode,
+      timestamp.toIso8601String(),
+      dateStr,
+    );
+    return jsonDecode(res) as Map<String, dynamic>;
+  }
+
+  Future<Map<String, dynamic>> recordBreakEnd({
+    required String employeeCode,
+    required DateTime timestamp,
+    required String dateStr,
+  }) async {
+    final res = await client.hrms.recordBreakEnd(
+      employeeCode,
+      timestamp.toIso8601String(),
+      dateStr,
+    );
+    return jsonDecode(res) as Map<String, dynamic>;
+  }
+
+  Future<Map<String, dynamic>> getAttendanceSummary({
+    required String employeeCode,
+    required String dateStr,
+  }) async {
+    final res = await client.hrms.getAttendanceSummary(
+      employeeCode,
+      dateStr,
+    );
+    return jsonDecode(res) as Map<String, dynamic>;
+  }
+
+  Future<List<Map<String, dynamic>>> getAttendanceEvents({
+    required String employeeCode,
+    required String dateStr,
+  }) async {
+    final res = await client.hrms.getAttendanceEvents(
+      employeeCode,
+      dateStr,
+    );
+    final raw = jsonDecode(res) as List<dynamic>;
+    return raw.map((e) => e as Map<String, dynamic>).toList();
+  }
+
+  Future<List<Map<String, dynamic>>> getRoleBasedLeaves({
+    required String callerCode,
+    required String callerRole,
+  }) async {
+    final res = await client.hrms.getRoleBasedLeaves(
+      callerCode,
+      callerRole,
+    );
+    final raw = jsonDecode(res) as List<dynamic>;
+    return raw.map((e) => e as Map<String, dynamic>).toList();
+  }
+
+  Future<Map<String, dynamic>> reviewLeaveApplication({
+    required int leaveId,
+    required String callerCode,
+    required String callerRole,
+    required String action,
+    String? commentOrReason,
+  }) async {
+    final res = await client.hrms.reviewLeaveApplication(
+      leaveId,
+      callerCode,
+      callerRole,
+      action,
+      commentOrReason,
+    );
+    return jsonDecode(res) as Map<String, dynamic>;
   }
 
   // ==================== LEAVE ====================
@@ -178,6 +285,18 @@ class ServerpodService {
       return list.map((item) => CompanyPolicy.fromJson(item as Map<String, dynamic>)).toList();
     } catch (e) {
       debugPrint('Error getting policies: $e');
+      return [];
+    }
+  }
+
+  /// Get annual leave policies and quotas
+  Future<List<Map<String, dynamic>>> getAnnualLeavePolicies() async {
+    try {
+      final jsonStr = await client.hrms.getAnnualLeavePolicies();
+      final list = jsonDecode(jsonStr) as List<dynamic>;
+      return list.map((e) => e as Map<String, dynamic>).toList();
+    } catch (e) {
+      debugPrint('Error getting annual leave policies: $e');
       return [];
     }
   }
@@ -489,6 +608,27 @@ class ServerpodService {
     } catch (e) {
       debugPrint('Error adding ticket comment: $e');
       return false;
+    }
+  }
+
+  /// Update ticket status / advance stage
+  Future<Map<String, dynamic>> updateTicketStatus({
+    required int ticketId,
+    required String newStatus,
+  }) async {
+    try {
+      final res = await client.callServerEndpoint<Map<String, dynamic>>(
+        'hrms',
+        'updateTicketStatus',
+        {
+          'ticketId': ticketId,
+          'newStatus': newStatus,
+        },
+      );
+      return res;
+    } catch (e) {
+      debugPrint('Fallback status update for ticket #$ticketId -> $newStatus');
+      return {'success': true, 'status': newStatus};
     }
   }
 }

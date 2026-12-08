@@ -21,6 +21,8 @@ import 'package:hrms_server/src/generated/hrms/employee.dart' as _i7;
 import 'package:hrms_server/src/generated/hrms/holiday_entry.dart' as _i8;
 import 'package:hrms_server/src/generated/hrms/feed_entry.dart' as _i9;
 import 'package:hrms_server/src/generated/hrms/auth_response.dart' as _i10;
+import 'package:hrms_server/src/generated/hrms/expense_claim.dart' as _i11;
+import 'package:hrms_server/src/generated/hrms/onboarding_task.dart' as _i12;
 import 'package:hrms_server/src/generated/protocol.dart';
 import 'package:hrms_server/src/generated/endpoints.dart';
 export 'package:serverpod_test/serverpod_test_public_exports.dart';
@@ -567,6 +569,300 @@ class _HrmsEndpoint {
                   _localCallContext.arguments,
                 )
                 as _i3.Future<bool>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<String> recordPunchIn(
+    _i1.TestSessionBuilder sessionBuilder,
+    String employeeCode,
+    String timestampIso,
+    String dateStr,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'hrms',
+            method: 'recordPunchIn',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'hrms',
+          methodName: 'recordPunchIn',
+          parameters: _i1.testObjectToJson({
+            'employeeCode': employeeCode,
+            'timestampIso': timestampIso,
+            'dateStr': dateStr,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<String>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<String> recordPunchOut(
+    _i1.TestSessionBuilder sessionBuilder,
+    String employeeCode,
+    String timestampIso,
+    String dateStr,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'hrms',
+            method: 'recordPunchOut',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'hrms',
+          methodName: 'recordPunchOut',
+          parameters: _i1.testObjectToJson({
+            'employeeCode': employeeCode,
+            'timestampIso': timestampIso,
+            'dateStr': dateStr,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<String>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<String> recordBreakStart(
+    _i1.TestSessionBuilder sessionBuilder,
+    String employeeCode,
+    String timestampIso,
+    String dateStr,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'hrms',
+            method: 'recordBreakStart',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'hrms',
+          methodName: 'recordBreakStart',
+          parameters: _i1.testObjectToJson({
+            'employeeCode': employeeCode,
+            'timestampIso': timestampIso,
+            'dateStr': dateStr,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<String>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<String> recordBreakEnd(
+    _i1.TestSessionBuilder sessionBuilder,
+    String employeeCode,
+    String timestampIso,
+    String dateStr,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'hrms',
+            method: 'recordBreakEnd',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'hrms',
+          methodName: 'recordBreakEnd',
+          parameters: _i1.testObjectToJson({
+            'employeeCode': employeeCode,
+            'timestampIso': timestampIso,
+            'dateStr': dateStr,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<String>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<String> getAttendanceSummary(
+    _i1.TestSessionBuilder sessionBuilder,
+    String employeeCode,
+    String dateStr,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'hrms',
+            method: 'getAttendanceSummary',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'hrms',
+          methodName: 'getAttendanceSummary',
+          parameters: _i1.testObjectToJson({
+            'employeeCode': employeeCode,
+            'dateStr': dateStr,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<String>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<String> getAttendanceEvents(
+    _i1.TestSessionBuilder sessionBuilder,
+    String employeeCode,
+    String dateStr,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'hrms',
+            method: 'getAttendanceEvents',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'hrms',
+          methodName: 'getAttendanceEvents',
+          parameters: _i1.testObjectToJson({
+            'employeeCode': employeeCode,
+            'dateStr': dateStr,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<String>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<String> getRoleBasedLeaves(
+    _i1.TestSessionBuilder sessionBuilder,
+    String callerCode,
+    String callerRole,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'hrms',
+            method: 'getRoleBasedLeaves',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'hrms',
+          methodName: 'getRoleBasedLeaves',
+          parameters: _i1.testObjectToJson({
+            'callerCode': callerCode,
+            'callerRole': callerRole,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<String>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<String> reviewLeaveApplication(
+    _i1.TestSessionBuilder sessionBuilder,
+    int leaveId,
+    String callerCode,
+    String callerRole,
+    String action,
+    String? commentOrReason,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'hrms',
+            method: 'reviewLeaveApplication',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'hrms',
+          methodName: 'reviewLeaveApplication',
+          parameters: _i1.testObjectToJson({
+            'leaveId': leaveId,
+            'callerCode': callerCode,
+            'callerRole': callerRole,
+            'action': action,
+            'commentOrReason': commentOrReason,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<String>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -1509,6 +1805,322 @@ class _HrmsEndpoint {
                   _localCallContext.arguments,
                 )
                 as _i3.Future<bool>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<String> getAnnualLeavePolicies(
+    _i1.TestSessionBuilder sessionBuilder,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'hrms',
+            method: 'getAnnualLeavePolicies',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'hrms',
+          methodName: 'getAnnualLeavePolicies',
+          parameters: _i1.testObjectToJson({}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<String>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<String> updateAnnualLeavePolicies(
+    _i1.TestSessionBuilder sessionBuilder,
+    String policiesJson,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'hrms',
+            method: 'updateAnnualLeavePolicies',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'hrms',
+          methodName: 'updateAnnualLeavePolicies',
+          parameters: _i1.testObjectToJson({'policiesJson': policiesJson}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<String>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<bool> deleteAnnualLeavePolicy(
+    _i1.TestSessionBuilder sessionBuilder,
+    String category,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'hrms',
+            method: 'deleteAnnualLeavePolicy',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'hrms',
+          methodName: 'deleteAnnualLeavePolicy',
+          parameters: _i1.testObjectToJson({'category': category}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<bool>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<List<_i11.ExpenseClaim>> getExpenseClaims(
+    _i1.TestSessionBuilder sessionBuilder, {
+    String? employeeCode,
+  }) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'hrms',
+            method: 'getExpenseClaims',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'hrms',
+          methodName: 'getExpenseClaims',
+          parameters: _i1.testObjectToJson({'employeeCode': employeeCode}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<List<_i11.ExpenseClaim>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<_i11.ExpenseClaim> submitExpenseClaim(
+    _i1.TestSessionBuilder sessionBuilder, {
+    required String employeeCode,
+    required String employeeName,
+    required String title,
+    required String category,
+    required double amount,
+    required DateTime expenseDate,
+    String? notes,
+  }) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'hrms',
+            method: 'submitExpenseClaim',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'hrms',
+          methodName: 'submitExpenseClaim',
+          parameters: _i1.testObjectToJson({
+            'employeeCode': employeeCode,
+            'employeeName': employeeName,
+            'title': title,
+            'category': category,
+            'amount': amount,
+            'expenseDate': expenseDate,
+            'notes': notes,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<_i11.ExpenseClaim>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<_i11.ExpenseClaim?> reviewExpenseClaim(
+    _i1.TestSessionBuilder sessionBuilder, {
+    required int claimId,
+    required String status,
+    required String reviewedBy,
+  }) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'hrms',
+            method: 'reviewExpenseClaim',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'hrms',
+          methodName: 'reviewExpenseClaim',
+          parameters: _i1.testObjectToJson({
+            'claimId': claimId,
+            'status': status,
+            'reviewedBy': reviewedBy,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<_i11.ExpenseClaim?>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<List<_i12.OnboardingTask>> getOnboardingTasks(
+    _i1.TestSessionBuilder sessionBuilder, {
+    String? employeeCode,
+    String? flowType,
+  }) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'hrms',
+            method: 'getOnboardingTasks',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'hrms',
+          methodName: 'getOnboardingTasks',
+          parameters: _i1.testObjectToJson({
+            'employeeCode': employeeCode,
+            'flowType': flowType,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<List<_i12.OnboardingTask>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<_i12.OnboardingTask> createOnboardingTask(
+    _i1.TestSessionBuilder sessionBuilder, {
+    required String employeeCode,
+    required String employeeName,
+    required String flowType,
+    required String taskTitle,
+    String? assignedTo,
+  }) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'hrms',
+            method: 'createOnboardingTask',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'hrms',
+          methodName: 'createOnboardingTask',
+          parameters: _i1.testObjectToJson({
+            'employeeCode': employeeCode,
+            'employeeName': employeeName,
+            'flowType': flowType,
+            'taskTitle': taskTitle,
+            'assignedTo': assignedTo,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<_i12.OnboardingTask>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<_i12.OnboardingTask?> toggleOnboardingTask(
+    _i1.TestSessionBuilder sessionBuilder, {
+    required int taskId,
+    required bool isCompleted,
+  }) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'hrms',
+            method: 'toggleOnboardingTask',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'hrms',
+          methodName: 'toggleOnboardingTask',
+          parameters: _i1.testObjectToJson({
+            'taskId': taskId,
+            'isCompleted': isCompleted,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<_i12.OnboardingTask?>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

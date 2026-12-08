@@ -77,7 +77,7 @@ class ProfileMenuPopup extends StatelessWidget {
             const SizedBox(width: 10),
             Text(
               title,
-              style: GoogleFonts.inter(
+              style: GoogleFonts.poppins(
                 fontSize: 13,
                 fontWeight: FontWeight.w500,
                 color: isDestructive ? AppColors.absentRed : AppColors.textDark,

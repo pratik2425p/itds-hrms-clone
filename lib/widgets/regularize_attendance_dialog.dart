@@ -145,7 +145,7 @@ class _RegularizeAttendanceDialogState extends State<RegularizeAttendanceDialog>
                 Expanded(
                   child: Text(
                     'Regularization request for $dateStr submitted to HR successfully!',
-                    style: GoogleFonts.inter(fontWeight: FontWeight.w500),
+                    style: GoogleFonts.poppins(fontWeight: FontWeight.w500),
                   ),
                 ),
               ],
@@ -211,15 +211,15 @@ class _RegularizeAttendanceDialogState extends State<RegularizeAttendanceDialog>
                       children: [
                         Text(
                           'Attendance Regularization',
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.poppins(
                             fontSize: 18,
                             fontWeight: FontWeight.w700,
                             color: AppColors.textDark,
                           ),
                         ),
                         Text(
-                          'मिसिंग किंवा चुकीचा पंच दुरुस्त करण्यासाठी HR कडे विनंती करा',
-                          style: GoogleFonts.inter(
+                          'Submit request to HR to correct missing or inaccurate punches',
+                          style: GoogleFonts.poppins(
                             fontSize: 12,
                             color: AppColors.textMuted,
                           ),
@@ -239,7 +239,7 @@ class _RegularizeAttendanceDialogState extends State<RegularizeAttendanceDialog>
               // Date Selection
               Text(
                 'DATE TO REGULARIZE',
-                style: GoogleFonts.inter(
+                style: GoogleFonts.poppins(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.5,
@@ -263,7 +263,7 @@ class _RegularizeAttendanceDialogState extends State<RegularizeAttendanceDialog>
                       const SizedBox(width: 10),
                       Text(
                         dateDisplay,
-                        style: GoogleFonts.inter(
+                        style: GoogleFonts.poppins(
                           fontSize: 14,
                           fontWeight: FontWeight.w600,
                           color: AppColors.textDark,
@@ -286,7 +286,7 @@ class _RegularizeAttendanceDialogState extends State<RegularizeAttendanceDialog>
                       children: [
                         Text(
                           'REQUESTED IN-TIME',
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.poppins(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 0.5,
@@ -310,7 +310,7 @@ class _RegularizeAttendanceDialogState extends State<RegularizeAttendanceDialog>
                                 const SizedBox(width: 8),
                                 Text(
                                   _inTime,
-                                  style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textDark),
+                                  style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textDark),
                                 ),
                               ],
                             ),
@@ -326,7 +326,7 @@ class _RegularizeAttendanceDialogState extends State<RegularizeAttendanceDialog>
                       children: [
                         Text(
                           'REQUESTED OUT-TIME',
-                          style: GoogleFonts.inter(
+                          style: GoogleFonts.poppins(
                             fontSize: 11,
                             fontWeight: FontWeight.w700,
                             letterSpacing: 0.5,
@@ -350,7 +350,7 @@ class _RegularizeAttendanceDialogState extends State<RegularizeAttendanceDialog>
                                 const SizedBox(width: 8),
                                 Text(
                                   _outTime,
-                                  style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textDark),
+                                  style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textDark),
                                 ),
                               ],
                             ),
@@ -366,7 +366,7 @@ class _RegularizeAttendanceDialogState extends State<RegularizeAttendanceDialog>
               // Reason Type Dropdown
               Text(
                 'REASON CATEGORY',
-                style: GoogleFonts.inter(
+                style: GoogleFonts.poppins(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.5,
@@ -385,7 +385,7 @@ class _RegularizeAttendanceDialogState extends State<RegularizeAttendanceDialog>
                   child: DropdownButton<String>(
                     value: _reasonType,
                     isExpanded: true,
-                    style: GoogleFonts.inter(fontSize: 13, color: AppColors.textDark, fontWeight: FontWeight.w500),
+                    style: GoogleFonts.poppins(fontSize: 13, color: AppColors.textDark, fontWeight: FontWeight.w500),
                     items: _reasonOptions.map((type) {
                       return DropdownMenuItem(value: type, child: Text(type));
                     }).toList(),
@@ -400,7 +400,7 @@ class _RegularizeAttendanceDialogState extends State<RegularizeAttendanceDialog>
               // Justification / Note
               Text(
                 'EXPLANATION / REMARKS',
-                style: GoogleFonts.inter(
+                style: GoogleFonts.poppins(
                   fontSize: 11,
                   fontWeight: FontWeight.w700,
                   letterSpacing: 0.5,
@@ -411,10 +411,10 @@ class _RegularizeAttendanceDialogState extends State<RegularizeAttendanceDialog>
               TextField(
                 controller: _remarksController,
                 maxLines: 2,
-                style: GoogleFonts.inter(fontSize: 13),
+                style: GoogleFonts.poppins(fontSize: 13),
                 decoration: InputDecoration(
                   hintText: 'e.g. Punch machine was offline at logistics warehouse front desk',
-                  hintStyle: GoogleFonts.inter(fontSize: 12, color: AppColors.textMuted),
+                  hintStyle: GoogleFonts.poppins(fontSize: 12, color: AppColors.textMuted),
                   filled: true,
                   fillColor: const Color(0xFFF8FAFC),
                   contentPadding: const EdgeInsets.all(12),
@@ -449,7 +449,7 @@ class _RegularizeAttendanceDialogState extends State<RegularizeAttendanceDialog>
                     Expanded(
                       child: Text(
                         'Approval of this request will automatically update your attendance status to "Present" (9h 00m) for the selected date.',
-                        style: GoogleFonts.inter(fontSize: 11, color: const Color(0xFF92400E)),
+                        style: GoogleFonts.poppins(fontSize: 11, color: const Color(0xFF92400E)),
                       ),
                     ),
                   ],
@@ -465,7 +465,7 @@ class _RegularizeAttendanceDialogState extends State<RegularizeAttendanceDialog>
                     onPressed: _isLoading ? null : () => Navigator.of(context).pop(),
                     child: Text(
                       'Cancel',
-                      style: GoogleFonts.inter(fontSize: 13, color: AppColors.textMuted, fontWeight: FontWeight.w600),
+                      style: GoogleFonts.poppins(fontSize: 13, color: AppColors.textMuted, fontWeight: FontWeight.w600),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -485,7 +485,7 @@ class _RegularizeAttendanceDialogState extends State<RegularizeAttendanceDialog>
                           )
                         : Text(
                             'Submit Request',
-                            style: GoogleFonts.inter(fontSize: 13, fontWeight: FontWeight.w600),
+                            style: GoogleFonts.poppins(fontSize: 13, fontWeight: FontWeight.w600),
                           ),
                   ),
                 ],
