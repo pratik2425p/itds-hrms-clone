@@ -977,6 +977,7 @@ class HrmsEndpoint extends Endpoint {
         return jsonEncode([]);
       }
 
+      await _ensureTicketingTables(session);
       final rows = await session.db.unsafeQuery(query);
       final list = <Map<String, dynamic>>[];
 
@@ -1519,6 +1520,63 @@ class HrmsEndpoint extends Endpoint {
   }
   // ==================== ENTERPRISE TICKETING SYSTEM ====================
 
+  Future<void> _ensureTicketingTables(Session session) async {
+    await session.db.unsafeQuery('''
+      CREATE TABLE IF NOT EXISTS client_ticket (
+        id SERIAL PRIMARY KEY,
+        ticket_number TEXT NOT NULL,
+        title TEXT NOT NULL,
+        description TEXT,
+        priority TEXT NOT NULL,
+        category TEXT NOT NULL,
+        client_name TEXT,
+        client_email TEXT,
+        status TEXT NOT NULL,
+        manager_code TEXT,
+        manager_name TEXT,
+        cs_person_code TEXT,
+        cs_person_name TEXT,
+        developer_code TEXT,
+        developer_name TEXT,
+        tester_code TEXT,
+        tester_name TEXT,
+        current_owner_code TEXT,
+        current_owner_name TEXT,
+        current_stage_name TEXT,
+        active_timer_role TEXT,
+        active_timer_start_time TIMESTAMP,
+        total_dev_minutes INTEGER DEFAULT 0,
+        total_testing_minutes INTEGER DEFAULT 0,
+        created_at TIMESTAMP DEFAULT NOW(),
+        updated_at TIMESTAMP DEFAULT NOW(),
+        resolved_at TIMESTAMP
+      );
+    ''');
+    await session.db.unsafeQuery('''
+      CREATE TABLE IF NOT EXISTS ticket_timeline_event (
+        id SERIAL PRIMARY KEY,
+        ticket_id INTEGER NOT NULL,
+        stage_name TEXT,
+        action_by_code TEXT,
+        action_by_name TEXT,
+        action_by_role TEXT,
+        notes TEXT,
+        created_at TIMESTAMP DEFAULT NOW()
+      );
+    ''');
+    await session.db.unsafeQuery('''
+      CREATE TABLE IF NOT EXISTS ticket_comment (
+        id SERIAL PRIMARY KEY,
+        ticket_id INTEGER NOT NULL,
+        author_code TEXT,
+        author_name TEXT,
+        author_role TEXT,
+        comment_text TEXT NOT NULL,
+        created_at TIMESTAMP DEFAULT NOW()
+      );
+    ''');
+  }
+
   /// Get list of tickets (with optional status or owner filters)
   Future<String> getTickets(
     Session session, {
@@ -1553,6 +1611,7 @@ class HrmsEndpoint extends Endpoint {
         ORDER BY id DESC;
       ''';
 
+      await _ensureTicketingTables(session);
       final rows = await session.db.unsafeQuery(query);
       final list = <Map<String, dynamic>>[];
 
