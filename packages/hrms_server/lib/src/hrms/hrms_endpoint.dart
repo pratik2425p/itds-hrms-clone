@@ -387,6 +387,30 @@ class HrmsEndpoint extends Endpoint {
     return DateTime(dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second);
   }
 
+  Future<void> _ensureAttendanceTables(Session session) async {
+    await session.db.unsafeQuery('''
+      CREATE TABLE IF NOT EXISTS attendance_event (
+        id SERIAL PRIMARY KEY,
+        "employeeCode" TEXT NOT NULL,
+        date TEXT NOT NULL,
+        "eventType" TEXT NOT NULL,
+        timestamp TEXT NOT NULL,
+        notes TEXT
+      );
+    ''');
+    await session.db.unsafeQuery('''
+      CREATE TABLE IF NOT EXISTS attendance_break (
+        id SERIAL PRIMARY KEY,
+        "employeeCode" TEXT NOT NULL,
+        date TEXT NOT NULL,
+        "startTime" TEXT NOT NULL,
+        "endTime" TEXT,
+        "durationMinutes" INTEGER DEFAULT 0,
+        status TEXT NOT NULL
+      );
+    ''');
+  }
+
   /// Punch In with exact timestamp and attendance event history
   Future<String> recordPunchIn(
     Session session,
@@ -395,6 +419,7 @@ class HrmsEndpoint extends Endpoint {
     String dateStr,
   ) async {
     try {
+      await _ensureAttendanceTables(session);
       final punchDt = _parseInputDateTime(timestampIso);
       final cleanCode = employeeCode.replaceAll("'", "''");
       final cleanDate = dateStr.replaceAll("'", "''");
@@ -737,6 +762,7 @@ class HrmsEndpoint extends Endpoint {
     String dateStr,
   ) async {
     try {
+      await _ensureAttendanceTables(session);
       final cleanCode = employeeCode.replaceAll("'", "''");
       final cleanDate = dateStr.replaceAll("'", "''");
 
@@ -875,6 +901,7 @@ class HrmsEndpoint extends Endpoint {
     String dateStr,
   ) async {
     try {
+      await _ensureAttendanceTables(session);
       final cleanCode = employeeCode.replaceAll("'", "''");
       final cleanDate = dateStr.replaceAll("'", "''");
 
